@@ -38,6 +38,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .brand{flex:1}.brand h1{margin:0;font-size:24px;line-height:1.1;font-weight:700}.brand p{margin:2px 0 0;color:var(--mute);font-size:14px}
 .pill{border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}
 .pill svg{width:20px;height:20px}
+.installBtn{background:linear-gradient(145deg,#ff9a3c,#ea6a0a);color:#fff;font-weight:800;box-shadow:5px 5px 12px var(--lo),-4px -4px 10px var(--hi),inset 0 1px 0 rgba(255,255,255,.35)}
+.installBtn:active{transform:scale(.97)}
+.iosTip{position:fixed;inset:0;z-index:99;background:rgba(10,12,30,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.iosTip>div{background:var(--bg);color:var(--ink);border-radius:24px;padding:22px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.iosTip h3{margin:0 0 10px;font-size:19px}.iosTip ol{margin:0 0 16px;padding-left:22px;line-height:1.9}
+.iosTip .close{width:100%;justify-content:center;background:#ea6a0a;color:#fff}
 .heartBtn{color:#e0245e;padding:10px 12px}
 .sup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:start}
 .qrbox{background:#fff;border-radius:22px;padding:14px;width:min(100%,280px);margin:0 auto;box-shadow:inset 3px 3px 8px rgba(0,0,0,.12)}
@@ -70,6 +76,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
  </header>
  <div class="row">
   <div class="seg inset" id="uiSeg"><button data-ui="km">ខ្មែរ</button><button data-ui="en">EN</button></div>
+  <button class="pill installBtn" id="installBtn" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span id="installTxt">ដំឡើង App</span></button>
   <div class="legend" aria-label="Colour key"><span class="inset lk">■ ខ្មែរ</span><span class="inset le">■ English</span><span class="inset lr">■ Reading / អំណាន</span></div>
  </div>
  <nav class="langs" id="langs" aria-label="Languages"></nav>
@@ -405,6 +412,31 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 render();
 }
+</script>
+<script>
+(function(){
+ var btn=document.getElementById('installBtn'),txt=document.getElementById('installTxt'),dp=null;
+ var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var embedded=/claude\.ai|claudeusercontent/.test(location.host)||window.top!==window.self;
+ function km(){try{return (JSON.parse(localStorage.getItem('sghlang1')||'{}').ui||'km')==='km'}catch(e){return document.documentElement.lang!=='en'}}
+ function label(){txt.textContent=km()?'ដំឡើង App':'Install app'}
+ if(standalone||embedded)return;
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;label();btn.hidden=false});
+ window.addEventListener('appinstalled',function(){btn.hidden=true;dp=null});
+ if(ios){label();btn.hidden=false}
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#uiSeg'))setTimeout(label,0)});
+ btn.addEventListener('click',function(){
+  if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;btn.hidden=true});return}
+  var k=km(),d=document.createElement('div');d.className='iosTip';
+  d.innerHTML='<div><h3>'+(k?'ដំឡើង SGH Language លើ iPhone':'Install SGH Language on iPhone')+'</h3><ol>'+
+   (k?'<li>បើកទំព័រនេះក្នុង <b>Safari</b></li><li>ចុចប៊ូតុង <b>Share</b> (ការ៉េមានព្រួញឡើងលើ)</li><li>ជ្រើស <b>Add to Home Screen</b></li><li>ចុច <b>Add</b></li>'
+     :'<li>Open this page in <b>Safari</b></li><li>Tap the <b>Share</b> button (square with an up arrow)</li><li>Choose <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li>')+
+   '</ol><button class="pill close">'+(k?'យល់ហើយ':'Got it')+'</button></div>';
+  d.addEventListener('click',function(ev){if(ev.target===d||ev.target.closest('.close'))d.remove()});
+  document.body.appendChild(d);
+ });
+})();
 </script>
 <script>try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}</script>
 </body>
