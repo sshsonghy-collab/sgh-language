@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SGH Language</title>
+<meta name="claude:search" content="A language-learning website for students covering Japanese, Chinese, Korean, English and Spanish, with a searchable 10,000-word dictionary. Learners browse vocabulary by topic and level (JLPT N5–N4, HSK 1–2, TOPIK I, CEFR A1–A2), read and listen to everyday conversations, study grammar points with examples, and practise with flashcards and quizzes, all translated into English and Khmer. Soft neumorphic raised-button design with light and dark modes, like a phrasebook app.">
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111a66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SGH Language">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly study companion · IDEA a pocket phrasebook made of soft raised buttons
+   PICTURE the living word card + language dials · COLOUR navy ink, gold seal, soft grey clay; night = deep slate clay
+   TYPE Kantumruy Pro, Noto Sans JP/SC/KR for scripts · LAYOUT single column app, bottom tab bar */
+:root{--km:#0b7a52;--en:#c2410c;--bg:#e4e7ef;--hi:#ffffff;--lo:#c2c7d3;--ink:#11131b;--mute:#626878;--acc:#1c2a9c;--accInk:#fff;--gold:#f2b632;--ok:#11874a;--bad:#c0392b;color-scheme:light}
+:root[data-theme=dark]{--km:#46d39a;--en:#ff9f66;--bg:#1c1f2b;--hi:#262a3a;--lo:#12141c;--ink:#eef0f8;--mute:#9ca3b7;--acc:#6e7bff;--accInk:#fff;--gold:#f2b632;--ok:#3fcf86;--bad:#ff7a6b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Kantumruy Pro',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background .3s}
+.t-ja{font-family:'Noto Sans JP','Kantumruy Pro',sans-serif}.t-zh{font-family:'Noto Sans SC','Kantumruy Pro',sans-serif}.t-ko{font-family:'Noto Sans KR','Kantumruy Pro',sans-serif}
+.raise{background:var(--bg);box-shadow:9px 9px 20px var(--lo),-9px -9px 20px var(--hi)}
+.inset{background:var(--bg);box-shadow:inset 5px 5px 11px var(--lo),inset -5px -5px 11px var(--hi)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:860px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 140px max(18px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:14px;padding:10px 4px 18px}
+.logo{width:64px;height:64px;border-radius:16px;display:block;flex:none;box-shadow:6px 6px 14px var(--lo),-6px -6px 14px var(--hi);line-height:1}
+.logo b{color:var(--gold);font:800 19px/1 system-ui,sans-serif;letter-spacing:.5px}.logo small{display:block;color:#fff;font:700 8px/1 system-ui;letter-spacing:2.5px;margin-top:3px;text-align:center}
+.brand{flex:1}.brand h1{margin:0;font-size:24px;line-height:1.1;font-weight:700}.brand p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.pill{border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}
+.pill svg{width:20px;height:20px}
+.heartBtn{color:#e0245e;padding:10px 12px}
+.sup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:start}
+.qrbox{background:#fff;border-radius:22px;padding:14px;width:min(100%,280px);margin:0 auto;box-shadow:inset 3px 3px 8px rgba(0,0,0,.12)}
+.qrbox img,.qrbox svg{display:block;width:100%;height:auto;aspect-ratio:1}
+.khqrbar{background:#e1251b;color:#fff;font:800 22px/1 system-ui,sans-serif;letter-spacing:2px;text-align:center;padding:12px;border-radius:18px 18px 0 0;width:min(100%,280px);margin:0 auto}
+.khqrbar+.qrbox{border-radius:0 0 22px 22px}
+.quote{border-radius:20px;padding:16px 18px;margin-top:18px;min-height:96px}
+.quote .tkm{font-size:17px}
+.urlrow{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.urlrow code{font-size:13px;color:var(--mute);overflow-wrap:anywhere;text-align:center}
+.center{text-align:center}
+.seg{display:inline-flex;border-radius:999px;padding:6px;gap:4px}
+.seg button{border-radius:999px;padding:8px 18px;font-weight:700;color:var(--mute);min-height:40px}
+.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:560px}.seg3 button{padding:8px 6px;font-size:14px}
+.seg button.on{background:var(--acc);color:var(--accInk);box-shadow:4px 4px 10px var(--lo),-3px -3px 8px var(--hi)}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.langs{display:flex;gap:12px;overflow-x:auto;padding:10px 6px 18px;margin:0 -6px;scroll-snap-type:x mandatory}
+.lg{flex:none;scroll-snap-align:start;border-radius:22px;padding:10px 16px 10px 10px;display:flex;align-items:center;gap:10px;font-weight:600;min-height:56px;transition:transform .2s}
+.lg i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px}
+.lg.on{background:var(--acc);color:#fff;box-shadow:inset 3px 3px 8px rgba(0,0,0,.25),5px 5px 12px var(--lo)}
+.lg.on i{background:var(--gold);color:#1a1a1a}
+.lg:not(.on) i{box-shadow:inset 3px 3px 6px var(--lo),inset -3px -3px 6px var(--hi)}
+</style>
+<div class="wrap">
+ <header class="top">
+  <img class="logo" src="icons/logo-128.png" alt="SGH Language">
+  <div class="brand"><h1>SGH Language</h1><p id="sub">រៀនភាសា ៥ · ខ្មែរ &amp; English</p></div>
+  <button class="pill raise heartBtn" data-tab="support" aria-label="Support / ជួយគាំទ្រ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5c3.4 0 5.5 3.4 4.1 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
+  <button class="pill raise" id="themeBtn" aria-label="Light / Dark"></button>
+ </header>
+ <div class="row">
+  <div class="seg inset" id="uiSeg"><button data-ui="km">ខ្មែរ</button><button data-ui="en">EN</button></div>
+  <div class="legend" aria-label="Colour key"><span class="inset lk">■ ខ្មែរ</span><span class="inset le">■ English</span><span class="inset lr">■ Reading / អំណាន</span></div>
+ </div>
+ <nav class="langs" id="langs" aria-label="Languages"></nav>
+
+<style>
+.card{border-radius:30px;padding:clamp(20px,4vw,32px);margin-bottom:24px}
+.hero h2{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:0 0 12px;font-weight:700;text-wrap:balance}
+.hero h2 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--mute);margin:0 0 22px;max-width:60ch}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.btn{border-radius:999px;padding:13px 24px;font-weight:700;min-height:48px}
+.btn.pri{background:var(--acc);color:#fff;box-shadow:6px 6px 14px var(--lo),-6px -6px 14px var(--hi)}
+.tags{display:flex;gap:10px;flex-wrap:wrap}.tag{border-radius:999px;padding:7px 16px;color:var(--mute);font-size:14px}
+.sec-t{font-size:20px;font-weight:700;margin:6px 4px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sec-t small{font-size:14px;color:var(--mute);font-weight:500}
+.wod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.big{font-size:clamp(40px,10vw,64px);line-height:1.1;font-weight:700}
+.rd{color:var(--acc);font-weight:600}
+.mean{color:var(--mute)}.mean b{color:var(--ink);font-weight:600}
+.tkm{display:block;color:var(--km);font-weight:600;overflow-wrap:anywhere}.ten{display:block;color:var(--en);overflow-wrap:anywhere}
+.bub.b .tkm{color:#b9f7d9}.bub.b .ten{color:#ffd3b3}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600}.legend span{border-radius:99px;padding:6px 12px}
+.lk{color:var(--km)}.le{color:var(--en)}.lr{color:var(--acc)}
+.round{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none}
+.round svg{width:24px;height:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px}
+.lcard{border-radius:26px;padding:18px;text-align:left;display:block;width:100%}
+.lcard .h{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.lcard .h i{font-style:normal;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--acc)}
+.lcard b{display:block;font-size:17px}.lcard span{color:var(--mute);font-size:14px}
+.bar{height:12px;border-radius:99px;overflow:hidden}.bar>div{height:100%;background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:99px;transition:width .5s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:14px;margin-bottom:24px}
+.stat{border-radius:22px;padding:14px;text-align:center}.stat b{display:block;font-size:26px;line-height:1.2}.stat span{font-size:13px;color:var(--mute)}
+</style>
+ <main id="main" aria-live="polite"></main>
+</div>
+
+<style>
+.chips{display:flex;gap:10px;overflow-x:auto;padding:8px 6px 16px;margin:0 -6px}
+.chip{flex:none;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;min-height:42px;color:var(--mute)}
+.chip.on{background:var(--acc);color:#fff;box-shadow:inset 3px 3px 7px rgba(0,0,0,.25)}
+.search{display:flex;align-items:center;gap:10px;border-radius:999px;padding:4px 8px 4px 18px;margin-bottom:20px}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);padding:10px 0;outline:none}
+.search svg{width:20px;height:20px;color:var(--mute);flex:none}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.wc{border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.wc .w{font-size:28px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.wc .acts{display:flex;gap:10px;margin-top:8px}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.ic svg{width:20px;height:20px}.ic.on{color:var(--ok)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.bub{max-width:88%;border-radius:24px;padding:14px 16px;margin-bottom:16px;position:relative}
+.bub.b{margin-left:auto;background:var(--acc);color:#fff}
+.bub.b .rd,.bub.b .mean,.bub.b .mean b{color:rgba(255,255,255,.9)}
+.bub .who{font-size:12px;font-weight:700;opacity:.7;margin-bottom:2px}
+.bub .tx{font-size:20px;font-weight:600;line-height:1.4}
+.bub .ic{position:absolute;top:-12px;right:-10px;width:40px;height:40px}
+.bub.b .ic{right:auto;left:-10px;color:var(--ink)}
+.gcard{border-radius:26px;padding:20px;margin-bottom:20px}
+.gcard h3{margin:0 0 4px;font-size:19px;line-height:1.3}
+.gcard .km{color:var(--mute);font-size:15px;margin-bottom:12px}
+.pat{border-radius:16px;padding:10px 14px;font-weight:700;color:var(--acc);margin-bottom:12px;overflow-wrap:anywhere}
+.ex{border-top:1px dashed var(--lo);padding:12px 0 2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.ex .tx{font-size:19px;font-weight:600}
+.flash{border-radius:32px;min-height:300px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;width:100%;cursor:pointer}
+.flash .big{overflow-wrap:anywhere}
+.hint{color:var(--mute);font-size:14px}
+.nav2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.opts{display:grid;gap:14px;margin-top:20px}
+.opt{border-radius:20px;padding:16px 18px;text-align:left;font-weight:600;min-height:56px}
+.opt.good{background:var(--ok);color:#fff}.opt.bad{background:var(--bad);color:#fff}
+.score{font-weight:700;color:var(--acc)}
+.small{font-size:13px;color:var(--mute);margin:6px 4px 20px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.dc{border-radius:24px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.dh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+.dw{font-size:22px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}.pos{font-size:12px;color:var(--mute);font-weight:600}
+.dkm{font-size:18px;font-weight:600;color:var(--km);line-height:1.5;overflow-wrap:anywhere}.dw{color:var(--en)}
+.dact{display:flex;flex-direction:column;gap:8px;align-items:flex-end}.sm2{min-height:36px;padding:6px 12px;font-size:13px}.on2{color:var(--km)}
+.dt{border-radius:18px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.dt .tx{font-size:20px;font-weight:700;overflow-wrap:anywhere}
+.dl{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--acc);box-shadow:inset 2px 2px 5px var(--lo),inset -2px -2px 5px var(--hi);flex:none}
+.doth{display:grid;gap:6px}.drow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px}
+.drow b{overflow-wrap:anywhere}.drow .rd{font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.ic.sm{width:34px;height:34px}.ic.sm svg{width:16px;height:16px}
+details summary{cursor:pointer;font-weight:600}
+</style>
+
+<style>
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(820px,calc(100% - 24px));border-radius:34px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:8px;z-index:9}
+.tabs button{border-radius:26px;padding:8px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mute);font-size:12px;font-weight:600;min-height:60px}
+.tabs svg{width:24px;height:24px}
+.tabs button.on{color:var(--acc);box-shadow:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+@media(max-width:420px){.tabs button{font-size:10px}.tabs span{max-width:100%;overflow:hidden;text-overflow:ellipsis}.brand h1{font-size:21px}#themeBtn span{display:none}}
+</style>
+<nav class="tabs raise" id="tabs" aria-label="Sections"></nav>
+
+<script src="data-common.js"></script>
+<script src="data-ja.js"></script>
+<script src="data-zh.js"></script>
+<script src="data-ko.js"></script>
+<script src="data-en.js"></script>
+<script src="data-es.js"></script>
+<script src="data-level2.js"></script>
+<script src="data-level3.js"></script>
+<script src="data-conv2.js"></script>
+<script>
+{
+const ORDER=['ja','zh','ko','en','es'];
+const IC={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ words:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+ conv:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+ gram:'<path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h6M8 13h6"/>',
+ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+ spk:'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+ chk:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/>',
+ srch:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ dict:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 14l2.5-6 2.5 6M9.8 12h3.4"/>',
+ play:'<path d="M7 4l13 8-13 8z"/>',
+ prev:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const T={
+ km:{home:'ទំព័រដើម',words:'ពាក្យ',conv:'សន្ទនា',gram:'វេយ្យាករណ៍',quiz:'តេស្ត',dict:'វចនានុក្រម',support:'គាំទ្រ',supT:'គាំទ្រអ្នកអភិវឌ្ឍ',supP:'SGH Language ឥតគិតថ្លៃសម្រាប់សិស្សគ្រប់គ្នា។ បើអ្នកចង់ជួយឲ្យយើងបន្ថែមមេរៀន និងពាក្យថ្មីៗ អ្នកអាចបរិច្ចាគតាម KHQR ខាងក្រោម។ ចំនួនប៉ុន្មានក៏បាន!',supScan:'ស្កេនដោយកម្មវិធីធនាគារណាមួយដែលគាំទ្រ KHQR (ABA, ACLEDA, Wing, …)',shareT:'ចែករំលែកគេហទំព័រនេះ',shareP:'បង្ហាញ QR នេះឲ្យមិត្តភក្តិ — គេគ្រាន់តែស្កេន ក៏អាចបើក SGH Language បានភ្លាម។',copyLink:'ចម្លងតំណ',copied:'បានចម្លង!',nextQ:'សារអរគុណមួយទៀត',sLesson:'មេរៀន',sTop:'ពាក្យ ១០០០',sMine:'ពាក្យរបស់ខ្ញុំ',addStudy:'+ រៀន',inStudy:'✓ កំពុងរៀន',mineEmpty:'មិនទាន់មានពាក្យទេ។ ចូលទៅ វចនានុក្រម ហើយចុច "+ រៀន" ដើម្បីបន្ថែមពាក្យមកទីនេះ។',needMore:'ត្រូវការយ៉ាងហោចណាស់ ៤ ពាក្យ ដើម្បីធ្វើតេស្ត។',dsub:'ពាក្យ ១០,០០០ ជាមួយការបកប្រែ ខ្មែរ · English · 日本語 · 中文 · 한국어 · Español',dfind:'ខ្មែរ / English / 日本語 / 中文 / 한국어',dbtn:'ស្វែងរក',dload:'កំពុងផ្ទុកវចនានុក្រម…',derr:'មិនអាចផ្ទុកវចនានុក្រមបានទេ។ សូមព្យាយាមម្តងទៀត។',dmore:'បង្ហាញបន្ថែម',dall:'ភាសាទាំង ៥',dfound:'លទ្ធផល',dnote:'ការបកប្រែជាភាសាជប៉ុន ចិន កូរ៉េ និងអេស្ប៉ាញ ភាគច្រើនត្រូវបានផ្គូផ្គងដោយស្វ័យប្រវត្តិពីវចនានុក្រមបើកចំហ ដូច្នេះអាចមានកំហុសខ្លះ។ ពាក្យក្នុងមេរៀន និងពាក្យជាមូលដ្ឋានត្រូវបានពិនិត្យដោយដៃ។',dsrc:'ប្រភព',dict_n:'ពាក្យក្នុងវចនានុក្រម',sub:'រៀនភាសា ៥ · បកប្រែ ខ្មែរ & English',
+  h1:'រៀនភាសា ៥ ',h1b:'ងាយ និងសប្បាយ',hp:'ពាក្យ ការសន្ទនា វេយ្យាករណ៍ និងឧទាហរណ៍ សម្រាប់សិស្ស និស្សិត និងអ្នកចង់រៀនភាសា — គ្រប់ពាក្យមានការបកប្រែជាភាសាអង់គ្លេស និងខ្មែរ ព្រមទាំងសំឡេងអាន។',
+  start:'ចាប់ផ្តើមរៀន',test:'សាកល្បងខ្លួនឯង',wod:'ពាក្យប្រចាំថ្ងៃ',all:'ភាសាទាំង ៥',learned:'បានរៀន',nw:'ពាក្យ',nc:'សន្ទនា',ng:'មេរៀនវេយ្យាករណ៍',
+  find:'ស្វែងរកពាក្យ (ខ្មែរ / English / ពាក្យដើម)',allc:'ទាំងអស់',none:'រកមិនឃើញពាក្យនេះទេ',playall:'ស្តាប់ទាំងអស់',pattern:'រូបមន្ត',
+  fl:'Flashcard',mc:'ពហុជ្រើសរើស',tap:'ចុចដើម្បីបង្ហាញអត្ថន័យ',know:'ខ្ញុំចាំហើយ',q:'តើពាក្យនេះមានន័យថាអ្វី?',nextq:'សំណួរបន្ទាប់',score:'ពិន្ទុ',
+  lvAll:'គ្រប់កម្រិត',lv:'កម្រិត',tts:'ចុចប៊ូតុងសំឡេង ដើម្បីស្តាប់ការបញ្ចេញសំឡេង (អាស្រ័យលើសំឡេងដែលមានក្នុងទូរស័ព្ទរបស់អ្នក)។',light:'ភ្លឺ',dark:'ងងឹត',mark:'សម្គាល់ថាបានរៀន'},
+ en:{home:'Home',words:'Words',conv:'Talk',gram:'Grammar',quiz:'Quiz',dict:'Dictionary',support:'Support',supT:'Support the developer',supP:'SGH Language is free for every student. If you would like to help us add more lessons and words, you can donate with the KHQR below. Any amount helps!',supScan:'Scan with any banking app that supports KHQR (ABA, ACLEDA, Wing, …)',shareT:'Share this website',shareP:'Show this QR code to a friend — they just scan it to open SGH Language.',copyLink:'Copy link',copied:'Copied!',nextQ:'Another thank-you',sLesson:'Lessons',sTop:'Top 1000',sMine:'My words',addStudy:'+ Study',inStudy:'✓ Studying',mineEmpty:'No words yet. Open the Dictionary and tap "+ Study" to add words here.',needMore:'Add at least 4 words to take a quiz.',dsub:'10,000 words translated into Khmer · English · 日本語 · 中文 · 한국어 · Español',dfind:'Khmer / English / 日本語 / 中文 / 한국어',dbtn:'Search',dload:'Loading the dictionary…',derr:'Could not load the dictionary. Please try again.',dmore:'Show more',dall:'All 5 languages',dfound:'results',dnote:'Most Japanese, Chinese, Korean and Spanish translations were matched automatically from open dictionaries, so some may be imperfect. Lesson words and core words were checked by hand.',dsrc:'Sources',dict_n:'dictionary words',sub:'5 languages · Khmer & English',
+  h1:'Learn 5 languages ',h1b:'the easy way',hp:'Vocabulary, conversations, grammar and examples for students and anyone learning a language — every line translated into English and Khmer, with audio.',
+  start:'Start learning',test:'Test yourself',wod:'Word of the day',all:'All 5 languages',learned:'learned',nw:'words',nc:'conversations',ng:'grammar lessons',
+  find:'Search words (Khmer / English / original)',allc:'All',none:'No matching words',playall:'Play all',pattern:'Pattern',
+  fl:'Flashcards',mc:'Multiple choice',tap:'Tap to reveal the meaning',know:'I know it',q:'What does this word mean?',nextq:'Next question',score:'Score',
+  lvAll:'All levels',lv:'Level',tts:'Tap the speaker to hear pronunciation (uses the voices on your device).',light:'Light',dark:'Dark',mark:'Mark as learned'}
+};
+let S={src:'lesson',band:0,mine:[],lv:'all',lang:'ja',tab:'home',ui:'km',cat:'all',q:'',conv:0,mode:'fl',fi:0,flip:false,quizCat:'all',mq:null,ok:0,tot:0,theme:null,learned:{}};
+try{const s=JSON.parse(localStorage.getItem('sghlang1')||'{}');Object.assign(S,{mine:s.mine||[],src:s.src||'lesson',lang:s.lang||S.lang,ui:s.ui||S.ui,theme:s.theme||null,learned:s.learned||{}})}catch(e){}
+const save=()=>{try{localStorage.setItem('sghlang1',JSON.stringify({mine:S.mine,src:S.src,lang:S.lang,ui:S.ui,theme:S.theme,learned:S.learned}))}catch(e){}};
+const t=k=>T[S.ui][k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=()=>D.L[S.lang];
+const sp=s=>{const i=s.indexOf('|');return i<0?[s,'']:[s.slice(0,i),s.slice(i+1)]};
+function words(code){const l=D.L[code||S.lang],out=[];D.cats.forEach(c=>{l.w[c.id].forEach((s,i)=>{const[w,r]=sp(s);out.push({id:c.id+'-'+i,cat:c.id,lv:c.lv||1,w,r,en:c.w[i][0],km:c.w[i][1]})})});return out}
+const lvOk=x=>S.lv==='all'||(x.lv||1)===S.lv;
+const lvName=(n,code)=>(D.L[code||S.lang].lvn||['1','2'])[n-1];
+const lvSeg=()=>`<div class="row"><div class="seg inset" style="flex-wrap:wrap">${[['all',t('lvAll')],[1,lvName(1)],[2,lvName(2)],[3,lvName(3)]].map(([v,n])=>`<button data-lv="${v}" class="${S.lv===v?'on':''}">${esc(n)}</button>`).join('')}</div></div>`;
+const isL=(id,code)=>(S.learned[code||S.lang]||[]).includes(id);
+function toggleL(id){const a=S.learned[S.lang]=S.learned[S.lang]||[];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save()}
+function say(text,code){try{const synth=window.speechSynthesis;if(!synth)return;synth.cancel();let x=String(text).split(' / ')[0].replace(/\(.*?\)/g,'');const u=new SpeechSynthesisUtterance(x);u.lang=code||L().code;u.rate=.85;const v=synth.getVoices().find(v=>v.lang&&v.lang.replace('_','-').startsWith(u.lang.slice(0,2)));if(v)u.voice=v;synth.speak(u)}catch(e){}}
+function sayAll(list,code){try{const synth=window.speechSynthesis;if(!synth)return;synth.cancel();list.forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang=code;u.rate=.85;synth.speak(u)})}catch(e){}}
+const mean=(en,km)=>S.ui==='km'?`<div class="mean"><span class="tkm">${esc(km)}</span><span class="ten">${esc(en)}</span></div>`:`<div class="mean"><span class="ten">${esc(en)}</span><span class="tkm">${esc(km)}</span></div>`;
+const mean1=(en,km,showEn)=>S.lang==='en'&&!showEn?`<div class="mean"><span class="tkm">${esc(km)}</span></div>`:mean(en,km);
+function convLines(i){const c=D.conv[i],l=L();return c.l.map((x,j)=>{if(!l.c)return{tx:x[0],r:'',en:x[0],km:x[1]};const[tx,r]=sp(l.c[i][j]);return{tx,r,en:x[0],km:x[1]}})}
+
+function applyTheme(){const d=S.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=d;
+ document.getElementById('themeBtn').innerHTML=(d==='dark'?svg('moon'):svg('sun'))+`<span>${d==='dark'?t('dark'):t('light')}</span>`}
+function chrome(){
+ document.getElementById('sub').textContent=t('sub');
+ document.querySelectorAll('#uiSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ui===S.ui));
+ document.getElementById('langs').innerHTML=ORDER.map(k=>{const l=D.L[k];return`<button class="lg raise ${k===S.lang?'on':''}" data-lang="${k}"><i class="${l.cls}">${l.glyph}</i><span>${S.ui==='km'?l.km:l.en}</span></button>`}).join('');
+ document.getElementById('tabs').innerHTML=['home','words','conv','gram','quiz','dict'].map(k=>`<button class="${k===S.tab?'on':''}" data-tab="${k}">${svg(k)}<span>${t(k)}</span></button>`).join('');
+ applyTheme();
+}
+
+function vHome(){
+ const l=L(),all=words(),n=new Date(),day=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);const w=all[(day*7)%all.length];
+ const ln=(S.learned[S.lang]||[]).length;
+ return`<section class="card raise hero"><h2>${t('h1')}<em>${S.ui==='km'?l.km:l.en}</em></h2><p>${t('hp')}</p>
+ <div class="btns"><button class="btn pri" data-go="words">${t('start')}</button><button class="btn raise" data-go="quiz">${t('test')}</button></div>
+ <div class="tags">${ORDER.map(k=>`<span class="tag raise">${esc(D.L[k].name)} · ${esc(D.L[k].lvn.join(' / '))}</span>`).join('')}</div></section>
+ <div class="stats"><div class="stat raise"><b>${all.length}</b><span>${t('nw')}</span></div><div class="stat raise"><b>${D.conv.length}</b><span>${t('nc')}</span></div><div class="stat raise"><b>${l.g.length}</b><span>${t('ng')}</span></div><button class="stat raise" data-go="dict" style="font:inherit;color:inherit"><b>10,000</b><span>${t('dict_n')}</span></button></div>
+ <div class="sec-t">${t('wod')}<small>${ln}/${all.length} ${t('learned')}</small></div>
+ <section class="card raise wod"><div><div class="big ${l.cls}">${esc(w.w)}</div><div class="rd">${esc(w.r)}</div>${mean1(w.en,w.km)}</div>
+ <button class="round raise" data-say="${esc(w.w)}" aria-label="Play">${svg('spk')}</button></section>
+ <div class="sec-t">${t('all')}</div>
+ <div class="grid">${ORDER.map(k=>{const x=D.L[k],c=(S.learned[k]||[]).length,tot=words(k).length;return`<button class="lcard raise" data-lang="${k}" data-go="words"><div class="h"><i class="inset ${x.cls}">${x.glyph}</i><div><b>${S.ui==='km'?x.km:x.en}</b><span class="${x.cls}">${x.name}</span></div></div>
+ <div class="bar inset"><div style="width:${Math.round(c/tot*100)}%"></div></div><span>${c}/${tot} ${t('learned')}</span></button>`}).join('')}</div>
+ <p class="small">${t('tts')}</p>`}
+
+function catChips(cur,attr){const cs=D.cats.filter(lvOk);return`<div class="chips"><button class="chip ${cur==='all'?'on':'raise'}" data-${attr}="all">${t('allc')}</button>${cs.map(c=>`<button class="chip ${cur===c.id?'on':'raise'}" data-${attr}="${c.id}">${esc(S.ui==='km'?c.km:c.en)}</button>`).join('')}</div>`}
+const srcSeg=()=>`<div class="row"><div class="seg inset seg3">${[['lesson',t('sLesson')],['top',t('sTop')],['mine',t('sMine')+' ('+S.mine.length+')']].map(([v,n])=>`<button data-src="${v}" class="${S.src===v?'on':''}">${esc(n)}</button>`).join('')}</div></div>`;
+function dToW(o,i){const tg=dTarget(o.e,S.lang)||{w:o.e[0],r:''};return{id:'d-'+o.e[0],w:tg.w,r:tg.r,en:o.e[0],km:o.e[1],cat:'b'+(Math.floor(i/100)+1),lv:1}}
+function topWords(){if(!DICT)return[];return DICT.filter(o=>S.lang==='en'||dTarget(o.e,S.lang).w).slice(0,1000).map(dToW)}
+function mineWords(){if(!DICT)return[];const m=new Map(DICT.map(o=>[o.e[0],o]));return S.mine.map(k=>m.get(k)).filter(Boolean).map((o,i)=>{const w=dToW(o,i);w.cat='mine';return w})}
+function srcWords(){return S.src==='top'?topWords():S.src==='mine'?mineWords():words().filter(lvOk)}
+const bandChips=(attr)=>`<div class="chips"><button class="chip ${S.band===0?'on':'raise'}" data-band="0">${t('allc')}</button>${[1,2,3,4,5,6,7,8,9,10].map(b=>`<button class="chip ${S.band===b?'on':'raise'}" data-band="${b}">${(b-1)*100+1}–${b*100}</button>`).join('')}</div>`;
+function vWords(){
+ const l=L(),q=S.q.trim().toLowerCase();
+ if(S.src!=='lesson'&&!DICT){if(!dictLoading)loadDict();return srcSeg()+`<p class="empty">${dictErr?t('derr'):t('dload')}</p>`}
+ let all=srcWords();
+ let list=all.filter(w=>S.src==='top'?(S.band===0||w.cat==='b'+S.band):S.src==='mine'?true:(S.cat==='all'||w.cat===S.cat));
+ if(q)list=all.filter(w=>[w.w,w.r,w.en,w.km].join(' ').toLowerCase().includes(q));
+ if(S.src==='mine'&&!all.length)return srcSeg()+`<p class="empty">${t('mineEmpty')}</p>`;
+ return`${srcSeg()}${S.src==='lesson'?lvSeg():''}<div class="search inset">${svg('srch')}<input id="q" type="search" value="${esc(S.q)}" placeholder="${t('find')}" autocomplete="off"></div>
+ ${q?'':S.src==='lesson'?catChips(S.cat,'cat'):S.src==='top'?bandChips():''}
+ <div class="words" id="wlist">${list.length?list.map(w=>`<article class="wc raise"><div class="w ${l.cls}">${esc(w.w)}</div>${w.r?`<div class="rd">${esc(w.r)}</div>`:''}${mean1(w.en,w.km)}
+ <div class="acts"><button class="ic raise" data-say="${esc(w.w)}" aria-label="Play">${svg('spk')}</button><button class="ic ${isL(w.id)?'inset on':'raise'}" data-learn="${w.id}" aria-label="${t('mark')}" title="${t('mark')}">${svg('chk')}</button></div></article>`).join(''):`<p class="empty">${t('none')}</p>`}</div>`}
+
+function vConv(){
+ const l=L(),idx=D.conv.map((c,i)=>i).filter(i=>lvOk(D.conv[i]));if(!idx.includes(S.conv))S.conv=idx[0];const lines=convLines(S.conv);
+ return`${lvSeg()}<div class="chips">${idx.map(i=>[D.conv[i],i]).map(([c,i])=>`<button class="chip ${i===S.conv?'on':'raise'}" data-conv="${i}">${esc(S.ui==='km'?c.km:c.en)}</button>`).join('')}</div>
+ <div class="sec-t">${esc(S.ui==='km'?D.conv[S.conv].km:D.conv[S.conv].en)}<button class="pill raise" id="playAll">${svg('play')}<span>${t('playall')}</span></button></div>
+ <section class="card inset">${lines.map((x,i)=>`<div class="bub ${i%2?'b':'raise'}"><div class="who">${i%2?'B':'A'}</div><div class="tx ${l.cls}">${esc(x.tx)}</div>${x.r?`<div class="rd">${esc(x.r)}</div>`:''}${mean1(x.en,x.km)}
+ <button class="ic raise" data-say="${esc(x.tx)}" aria-label="Play">${svg('spk')}</button></div>`).join('')}</section>`}
+
+function vGram(){
+ const l=L();
+ return lvSeg()+l.g.filter(lvOk).map((g,i)=>`<section class="gcard raise"><span class="tag inset" style="display:inline-block;margin-bottom:10px">${esc(lvName(g.lv||1))}</span><h3>${i+1}. ${esc(S.ui==='km'?g.km:g.en)}</h3><div class="km">${esc(S.ui==='km'?g.en:g.km)}</div>
+ <div class="pat inset ${l.cls}">${t('pattern')}: ${esc(g.p)}</div>
+ ${mean(g.xe,g.xk)}
+ ${g.ex.map(e=>`<div class="ex"><div><div class="tx ${l.cls}">${esc(e[0])}</div>${e[1]?`<div class="rd">${esc(e[1])}</div>`:''}${mean1(e[2],e[3])}</div><button class="ic raise" data-say="${esc(e[0])}" aria-label="Play">${svg('spk')}</button></div>`).join('')}
+ </section>`).join('')}
+
+function pool(){const a=srcWords();return S.src==='lesson'?a.filter(w=>S.quizCat==='all'||w.cat===S.quizCat):S.src==='top'?a.filter(w=>S.band===0||w.cat==='b'+S.band):a}
+function newQ(){const p=pool(),a=p[Math.floor(Math.random()*p.length)];const others=(srcWords().length>=4?srcWords():words()).filter(w=>w.id!==a.id).sort(()=>Math.random()-.5).slice(0,3);S.mq={a,opts:[a,...others].sort(()=>Math.random()-.5),pick:null}}
+function vQuiz(){
+ const l=L(),p=pool();
+ if(S.src!=='lesson'&&!DICT){if(!dictLoading)loadDict();return srcSeg()+`<p class="empty">${dictErr?t('derr'):t('dload')}</p>`}
+ if(pool().length<4)return srcSeg()+`<p class="empty">${S.src==='mine'?t('mineEmpty'):t('needMore')}</p>`;
+ let h=`${srcSeg()}${S.src==='lesson'?lvSeg():''}<div class="row"><div class="seg inset"><button data-mode="fl" class="${S.mode==='fl'?'on':''}">${t('fl')}</button><button data-mode="mc" class="${S.mode==='mc'?'on':''}">${t('mc')}</button></div></div>${S.src==='lesson'?catChips(S.quizCat,'qcat'):S.src==='top'?bandChips():''}`;
+ if(S.mode==='fl'){S.fi=((S.fi%p.length)+p.length)%p.length;const w=p[S.fi];
+  h+=`<button class="flash raise" id="flash"><div class="big ${l.cls}">${esc(w.w)}</div>${S.flip?`<div class="rd">${esc(w.r)}</div>${mean(w.en,w.km)}`:`<div class="hint">${t('tap')}</div>`}</button>
+  <div class="nav2"><button class="round raise" data-fl="-1" aria-label="Previous">${svg('prev')}</button>
+  <button class="ic raise" data-say="${esc(w.w)}" aria-label="Play">${svg('spk')}</button>
+  <button class="pill ${isL(w.id)?'inset':'raise'}" data-learn="${w.id}" style="${isL(w.id)?'color:var(--ok)':''}">${svg('chk')}<span>${t('know')}</span></button>
+  <span class="hint">${S.fi+1}/${p.length}</span>
+  <button class="round raise" data-fl="1" aria-label="Next">${svg('next')}</button></div>`}
+ else{if(!S.mq||!p.some(w=>w.id===S.mq.a.id))newQ();const m=S.mq;
+  h+=`<div class="sec-t">${t('q')}<span class="score">${t('score')}: ${S.ok}/${S.tot}</span></div>
+  <section class="card raise" style="text-align:center"><div class="big ${l.cls}">${esc(m.a.w)}</div>${m.pick?`<div class="rd">${esc(m.a.r)}</div>`:''}
+  <button class="ic raise" style="margin:10px auto 0" data-say="${esc(m.a.w)}" aria-label="Play">${svg('spk')}</button></section>
+  <div class="opts">${m.opts.map(o=>{let c='raise';if(m.pick){if(o.id===m.a.id)c='good';else if(o.id===m.pick)c='bad'}return`<button class="opt ${c}" data-opt="${o.id}" ${m.pick?'disabled':''}>${esc(S.ui==='km'?o.km:o.en)}<br><small style="opacity:.75">${esc(S.ui==='km'?o.en:o.km)}</small></button>`}).join('')}</div>
+  ${m.pick?`<div class="btns" style="margin-top:20px"><button class="btn pri" id="nextQ">${t('nextq')}</button></div>`:''}`}
+ return h}
+
+
+let DICT=null,dictLoading=false,dictErr=false,dT=0;S.dq='';S.dn=40;S.dall=false;S.dletter='';
+const DCOL={ja:[2,3],zh:[4,5],ko:[6,7],es:[8,-1]};
+const fold=x=>String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+async function loadDict(){dictLoading=true;dictErr=false;try{const r=await fetch('dict.json');if(!r.ok)throw 0;const d=await r.json();DICT=d.map((e,i)=>({e,i,k:fold(e.join(' '))}));}catch(x){dictErr=true}dictLoading=false;if(['dict','words','quiz'].includes(S.tab))render()}
+function dTarget(e,code){if(code==='en')return null;const [a,b]=DCOL[code];return{w:e[a]||'',r:b>=0?e[b]||'':''}}
+function dCard(o){const e=o.e,l=L(),code=S.lang,tg=dTarget(e,code);
+ const others=ORDER.filter(k=>k!=='en'&&k!==code).map(k=>{const t=dTarget(e,k);if(!t.w)return'';return`<div class="drow"><span class="dl">${D.L[k].glyph}</span><div><b class="${D.L[k].cls}">${esc(t.w)}</b>${t.r?`<span class="rd"> ${esc(t.r)}</span>`:''}</div><button class="ic raise sm" data-sayx="${esc(t.w)}" data-code="${D.L[k].code}" aria-label="Play">${svg('spk')}</button></div>`}).join('');
+ return`<article class="dc raise"><div class="dh"><div><div class="dw">${esc(e[0])}${e[9]?` <small class="pos">${esc(e[9])}</small>`:''}</div><div class="dkm">${esc(e[1])}</div></div><div class="dact"><button class="ic raise" data-sayx="${esc(e[0])}" data-code="en-US" aria-label="Play">${svg('spk')}</button><button class="pill ${S.mine.includes(e[0])?'inset on2':'raise'} sm2" data-mine="${esc(e[0])}">${S.mine.includes(e[0])?t('inStudy'):t('addStudy')}</button></div></div>
+ ${tg?(tg.w?`<div class="dt inset"><span class="dl">${l.glyph}</span><div><div class="tx ${l.cls}">${esc(tg.w)}</div>${tg.r?`<div class="rd">${esc(tg.r)}</div>`:''}</div><button class="ic raise" data-sayx="${esc(tg.w)}" data-code="${l.code}" aria-label="Play">${svg('spk')}</button></div>`:`<div class="dt inset"><span class="hint">—</span></div>`):''}
+ ${(S.dall||code==='en')&&others?`<div class="doth">${others}</div>`:''}</article>`}
+function dictList(){const q=fold(S.dq.trim());let list=DICT;
+ if(q)list=DICT.filter(o=>o.k.includes(q)).sort((a,b)=>{const ea=fold(a.e[0])===q||a.e.slice(1,9).some(x=>fold(x)===q),eb=fold(b.e[0])===q||b.e.slice(1,9).some(x=>fold(x)===q);return (eb-ea)||(a.i-b.i)});
+ else if(S.dletter)list=DICT.filter(o=>o.e[0][0]===S.dletter).sort((a,b)=>a.e[0].localeCompare(b.e[0]));
+ return list}
+function dictResults(){const box=document.getElementById('dres');if(!box||!DICT)return;const list=dictList();
+ box.innerHTML=`<p class="small">${list.length.toLocaleString()} ${t('dfound')}</p><div class="dgrid">${list.slice(0,S.dn).map(dCard).join('')||`<p class="empty">${t('none')}</p>`}</div>${list.length>S.dn?`<div class="btns" style="justify-content:center;margin-top:20px"><button class="btn raise" id="dmore">${t('dmore')}</button></div>`:''}`}
+function vDict(){
+ const head=`<section class="card raise" style="padding-bottom:18px"><h2 style="margin:0 0 6px;font-size:clamp(26px,5vw,36px);line-height:1.15">${t('dict')}</h2><p class="mean" style="margin:0 0 16px">${t('dsub')}</p>
+ <form id="dform" class="search inset" style="margin-bottom:14px" role="search">${svg('srch')}<input id="dq" type="search" value="${esc(S.dq)}" placeholder="${t('dfind')}" autocomplete="off" enterkeyhint="search"><button class="btn pri" type="submit" style="min-height:40px;padding:8px 18px">${t('dbtn')}</button></form>
+ <div class="row" style="margin:0"><button class="pill ${S.dall?'inset':'raise'}" id="dallBtn" style="${S.dall?'color:var(--acc)':''}">${svg('chk')}<span>${t('dall')}</span></button></div></section>
+ <div class="chips" aria-label="A-Z">${'abcdefghijklmnopqrstuvwxyz'.split('').map(c=>`<button class="chip ${S.dletter===c&&!S.dq?'on':'raise'}" data-dl="${c}" style="min-width:42px">${c.toUpperCase()}</button>`).join('')}</div>`;
+ const body=DICT?`<div id="dres"></div>`:`<p class="empty">${dictErr?t('derr'):t('dload')}</p>`;
+ const foot=`<details class="small" style="margin-top:24px"><summary>${t('dsrc')}</summary><p>${t('dnote')}</p><p>English–Khmer: SGH Language. Japanese: Japanese WordNet (NICT) via Open Multilingual Wordnet. Chinese: CC-CEDICT (CC BY-SA 4.0). Korean: Kengdic (CC BY-SA / LGPL). Spanish: Multilingual Central Repository (CC BY 3.0). English word list ranked with wordfreq; WordNet © Princeton University.</p></details>`;
+ setTimeout(dictResults,0);
+ return head+body+foot}
+
+const SITE_URL='https://claude.ai/artifact/MjQamakZUhbc8NBNrxhct8';
+const SITE_QR=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="100%" height="100%" shape-rendering="crispEdges" role="img" aria-label="QR code: SGH Language"><path stroke="#000" d="M2 2.5h7m1 0h2m6 0h1m3 0h2m5 0h1m1 0h3m2 0h7m-41 1h1m5 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m2 0h7m1 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m2 0h1m1 0h2m2 0h2m3 0h3m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m2 0h1m3 0h1m3 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m6 0h3m1 0h1m2 0h3m1 0h4m1 0h2m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h1m1 0h1m1 0h1m2 0h2m7 0h3m1 0h4m-30 1h1m2 0h1m3 0h1m1 0h1m1 0h3m3 0h1m2 0h1m1 0h4m6 0h3m1 0h2m-41 1h6m1 0h1m2 0h1m2 0h6m2 0h2m2 0h1m2 0h2m2 0h1m4 0h4m-40 1h1m2 0h3m1 0h2m1 0h2m3 0h7m1 0h3m3 0h2m2 0h2m1 0h3m-38 1h3m4 0h2m3 0h1m1 0h2m9 0h2m1 0h1m2 0h1m2 0h1m1 0h2m-38 1h1m1 0h1m1 0h1m3 0h5m4 0h2m1 0h2m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m-37 1h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m3 0h1m3 0h1m1 0h2m1 0h1m3 0h2m4 0h1m-35 1h2m6 0h3m1 0h5m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m-41 1h2m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h4m2 0h2m-30 1h2m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m-36 1h1m2 0h1m4 0h1m2 0h1m2 0h2m5 0h1m1 0h4m1 0h1m3 0h2m1 0h4m-40 1h4m1 0h1m2 0h1m1 0h6m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h5m-41 1h3m2 0h1m1 0h2m2 0h1m1 0h3m5 0h2m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m-39 1h1m3 0h3m1 0h2m8 0h2m3 0h2m2 0h4m1 0h2m3 0h2m-39 1h2m1 0h2m4 0h5m3 0h1m2 0h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h2m1 0h4m-41 1h2m1 0h2m1 0h1m4 0h3m1 0h2m1 0h2m3 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h4m-40 1h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h2m3 0h1m1 0h1m3 0h3m1 0h1m2 0h5m2 0h1m-39 1h1m1 0h1m2 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h1m2 0h3m1 0h4m5 0h1m-39 1h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m-38 1h4m1 0h4m3 0h3m1 0h3m1 0h2m2 0h3m3 0h1m1 0h1m1 0h1m1 0h1m2 0h2m-39 1h3m2 0h5m2 0h1m3 0h1m4 0h8m1 0h2m1 0h1m3 0h2m-41 1h7m5 0h1m1 0h1m7 0h1m1 0h1m3 0h2m2 0h1m-32 1h1m1 0h1m1 0h1m1 0h3m7 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m-38 1h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h5m1 0h6m3 0h3m2 0h1m1 0h4m-38 1h1m8 0h1m1 0h3m1 0h3m1 0h1m1 0h6m1 0h3m2 0h1m2 0h1m-40 1h1m4 0h2m1 0h1m2 0h1m1 0h1m4 0h6m4 0h2m1 0h6m1 0h1m-31 1h1m1 0h3m2 0h2m2 0h2m2 0h3m1 0h2m2 0h2m3 0h1m1 0h3m-41 1h7m2 0h1m1 0h1m1 0h1m1 0h3m2 0h2m3 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m-39 1h1m5 0h1m3 0h2m2 0h3m1 0h3m2 0h2m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m-39 1h1m1 0h3m1 0h1m4 0h2m4 0h1m2 0h1m1 0h2m2 0h3m3 0h5m2 0h2m-41 1h1m1 0h3m1 0h1m1 0h2m3 0h2m2 0h1m2 0h1m5 0h1m1 0h2m1 0h1m1 0h2m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h2m1 0h6m1 0h1m1 0h4m4 0h3m1 0h1m-41 1h1m5 0h1m2 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h6m2 0h1m3 0h1m-40 1h7m3 0h3m4 0h1m1 0h4m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m2 0h1"/><rect x="17" y="17" width="11" height="11" rx="2" fill="#fff"/><circle cx="22.5" cy="22.5" r="4.6" fill="#1c2a9c"/><text x="22.5" y="23.9" text-anchor="middle" font-size="3.4" font-weight="800" fill="#f2b632" font-family="system-ui,sans-serif">SGH</text></svg>
+`;
+const QUOTES=[
+ ['រាល់ការគាំទ្រតូចៗរបស់អ្នក ជួយឲ្យសិស្សរាប់ពាន់នាក់បានរៀនភាសាដោយឥតគិតថ្លៃ។','Every small gift helps thousands of students learn a language for free.'],
+ ['អរគុណដែលបានជួយបំភ្លឺផ្លូវនៃការសិក្សា។','Thank you for helping keep the light of learning on.'],
+ ['ការចែករំលែកចំណេះដឹង គឺជាអំណោយដ៏មានតម្លៃបំផុត។','Sharing knowledge is the most valuable gift of all.'],
+ ['ដោយសារអ្នក គេហទំព័រនេះនៅតែឥតគិតថ្លៃសម្រាប់ទាំងអស់គ្នា។','Because of you, this website stays free for everyone.'],
+ ['ពាក្យថ្មីមួយៗ មេរៀនថ្មីមួយៗ គឺកើតចេញពីចិត្តសប្បុរសរបស់អ្នក។','Every new word and every new lesson comes from your kindness.'],
+ ['អរគុណពីបេះដូង — ありがとう · 谢谢 · 감사합니다 · Gracias!','Thank you from the heart — ありがとう · 谢谢 · 감사합니다 · Gracias!']
+];
+let qi=0;
+function vSupport(){
+ const q=QUOTES[qi%QUOTES.length];
+ return`<div class="sup">
+ <section class="card raise center"><h2 style="margin:0 0 8px;font-size:clamp(24px,5vw,32px);line-height:1.2">${t('supT')}</h2><p class="mean" style="margin:0 0 18px">${t('supP')}</p>
+ <div class="khqrbar">KHQR</div><div class="qrbox"><img src="khqr.png" alt="KHQR" width="340" height="340"></div>
+ <p class="small center" style="margin:12px 0 0">${t('supScan')}</p>
+ <div class="quote inset" aria-live="polite">${mean(q[1],q[0])}</div>
+ <div class="btns" style="justify-content:center;margin:14px 0 0"><button class="btn raise" id="nextQuote">${t('nextQ')}</button></div></section>
+ <section class="card raise center"><h2 style="margin:0 0 8px;font-size:clamp(24px,5vw,32px);line-height:1.2">${t('shareT')}</h2><p class="mean" style="margin:0 0 18px">${t('shareP')}</p>
+ <div class="qrbox">${SITE_QR}</div>
+ <div class="urlrow"><code>${SITE_URL}</code><button class="btn pri" id="copyLink">${t('copyLink')}</button></div></section>
+ </div>`}
+
+function render(keepFocus){
+ chrome();
+ const m=document.getElementById('main');
+ m.innerHTML={home:vHome,words:vWords,conv:vConv,gram:vGram,quiz:vQuiz,dict:vDict,support:vSupport}[S.tab]();
+ if(S.tab==='dict'&&!DICT&&!dictLoading)loadDict();
+ if(keepFocus){const q=document.getElementById('q')||document.getElementById('dq');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.say!==undefined){say(d.say);return}
+ if(d.sayx!==undefined){say(d.sayx,d.code);return}
+ if(b.id==='nextQuote'){qi++;render();return}
+ if(b.id==='copyLink'){try{navigator.clipboard.writeText(SITE_URL).then(()=>{b.textContent=t('copied')},()=>{})}catch(e){}return}
+ if(b.id==='dmore'){S.dn+=60;dictResults();return}
+ if(b.id==='dallBtn'){S.dall=!S.dall}
+ if(d.mine!==undefined){const i=S.mine.indexOf(d.mine);i<0?S.mine.push(d.mine):S.mine.splice(i,1);save();if(S.tab==='dict'){dictResults();return}}
+ if(d.src){S.src=d.src;S.cat='all';S.quizCat='all';S.band=0;S.fi=0;S.flip=false;S.mq=null;save()}
+ if(d.band!==undefined){S.band=+d.band;S.fi=0;S.flip=false;S.mq=null}
+ if(d.dl){S.dletter=S.dletter===d.dl?'':d.dl;S.dq='';S.dn=40}
+ if(d.learn){toggleL(d.learn);render();return}
+ if(d.lang){S.lang=d.lang;S.mq=null;S.fi=0;S.flip=false;save()}
+ if(d.go){S.tab=d.go;window.scrollTo(0,0)}
+ if(d.tab){S.tab=d.tab;window.scrollTo(0,0)}
+ if(d.ui){S.ui=d.ui;document.documentElement.lang=S.ui;save()}
+ if(d.lv){S.lv=d.lv==='all'?'all':+d.lv;S.cat='all';S.quizCat='all';S.fi=0;S.flip=false;S.mq=null}
+ if(d.cat){S.cat=d.cat}
+ if(d.conv){S.conv=+d.conv}
+ if(d.mode){S.mode=d.mode}
+ if(d.qcat){S.quizCat=d.qcat;S.fi=0;S.flip=false;S.mq=null}
+ if(d.fl){S.fi+=+d.fl;S.flip=false}
+ if(d.opt&&S.mq&&!S.mq.pick){S.mq.pick=d.opt;S.tot++;if(d.opt===S.mq.a.id){S.ok++;if(!isL(d.opt))toggleL(d.opt)}}
+ if(b.id==='flash'){S.flip=!S.flip}
+ if(b.id==='nextQ'){newQ()}
+ if(b.id==='themeBtn'){S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save()}
+ if(b.id==='playAll'){sayAll(convLines(S.conv).map(x=>x.tx),L().code);return}
+ render();
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;render(true)}if(e.target.id==='dq'){S.dq=e.target.value;S.dn=40;clearTimeout(dT);dT=setTimeout(()=>{dictResults();},180)}});
+document.addEventListener('submit',e=>{if(e.target.id==='dform'){e.preventDefault();S.dq=document.getElementById('dq').value;S.dn=40;dictResults()}});
+document.addEventListener('keydown',e=>{if(S.tab==='quiz'&&S.mode==='fl'&&!e.target.closest('input')){if(e.key==='ArrowRight'){S.fi++;S.flip=false;render()}if(e.key==='ArrowLeft'){S.fi--;S.flip=false;render()}if(e.key===' '){e.preventDefault();S.flip=!S.flip;render()}}});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!S.theme)applyTheme()})}catch(e){}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+render();
+}
+</script>
+<script>try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}</script>
+</body>
+</html>
