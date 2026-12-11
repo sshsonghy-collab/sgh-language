@@ -19,6 +19,8 @@
    TYPE Kantumruy Pro, Noto Sans JP/SC/KR for scripts · LAYOUT single column app, bottom tab bar */
 :root{--km:#0b7a52;--en:#c2410c;--bg:#e4e7ef;--hi:#ffffff;--lo:#c2c7d3;--ink:#11131b;--mute:#626878;--acc:#1c2a9c;--accInk:#fff;--gold:#f2b632;--ok:#11874a;--bad:#c0392b;color-scheme:light}
 :root[data-theme=dark]{--km:#46d39a;--en:#ff9f66;--bg:#1c1f2b;--hi:#262a3a;--lo:#12141c;--ink:#eef0f8;--mute:#9ca3b7;--acc:#6e7bff;--accInk:#fff;--gold:#f2b632;--ok:#3fcf86;--bad:#ff7a6b;color-scheme:dark}
+:root[data-theme=rose]{--cta:#ea5450;--km:#0b7a52;--en:#b3400e;--bg:#f6e4dc;--hi:#fff7f3;--lo:#dcc3b8;--ink:#4a0a22;--mute:#8a5a52;--acc:#c70852;--accInk:#fff;--gold:#eec2b2;--ok:#11874a;--bad:#ea5450;color-scheme:light}
+:root[data-theme=sage]{--cta:#6d9b7a;--km:#1f6e3a;--en:#b3400e;--bg:#e5ebdd;--hi:#f8fbf4;--lo:#c5cdba;--ink:#0d2a3c;--mute:#55664c;--acc:#005688;--accInk:#fff;--gold:#b2c29d;--ok:#2f7d4f;--bad:#c0392b;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Kantumruy Pro',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background .3s}
 .t-ja{font-family:'Noto Sans JP','Kantumruy Pro',sans-serif}.t-zh{font-family:'Noto Sans SC','Kantumruy Pro',sans-serif}.t-ko{font-family:'Noto Sans KR','Kantumruy Pro',sans-serif}
@@ -38,7 +40,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .brand{flex:1}.brand h1{margin:0;font-size:24px;line-height:1.1;font-weight:700}.brand p{margin:2px 0 0;color:var(--mute);font-size:14px}
 .pill{border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}
 .pill svg{width:20px;height:20px}
-.installBtn{background:#e0245e;color:#fff;font-weight:800;box-shadow:5px 5px 12px var(--lo),-4px -4px 10px var(--hi),inset 0 1px 0 rgba(255,255,255,.35)}
+.installBtn{background:var(--cta,#e0245e);color:#fff;font-weight:800;box-shadow:5px 5px 12px var(--lo),-4px -4px 10px var(--hi),inset 0 1px 0 rgba(255,255,255,.35)}
 .installBtn:active{transform:scale(.97)}
 .iosTip{position:fixed;inset:0;z-index:99;background:rgba(10,12,30,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
 .iosTip>div{background:var(--bg);color:var(--ink);border-radius:24px;padding:22px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35)}
@@ -74,7 +76,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
   <img class="logo" src="icons/logo-128.png" alt="SGH Language">
   <div class="brand"><h1>SGH Language</h1><p id="sub">រៀនភាសា ៥ · ខ្មែរ &amp; English</p></div>
   <button class="pill raise heartBtn" data-tab="support" aria-label="Support / ជួយគាំទ្រ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5c3.4 0 5.5 3.4 4.1 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
-  <button class="pill raise" id="themeBtn" aria-label="Light / Dark"></button>
+  <button class="pill raise" id="themeBtn" aria-label="Theme: Light / Dark / Rose / Sage"></button>
  </header>
  <div class="row">
   <div class="seg inset" id="uiSeg"><button data-ui="km">ខ្មែរ</button><button data-ui="en">EN</button></div>
@@ -261,7 +263,9 @@ const mean1=(en,km,showEn)=>S.lang==='en'&&!showEn?`<div class="mean"><span clas
 function convLines(i){const c=D.conv[i],l=L();return c.l.map((x,j)=>{if(!l.c)return{tx:x[0],r:'',en:x[0],km:x[1]};const[tx,r]=sp(l.c[i][j]);return{tx,r,en:x[0],km:x[1]}})}
 
 function applyTheme(){const d=S.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=d;
- document.getElementById('themeBtn').innerHTML=(d==='dark'?svg('moon'):svg('sun'))+`<span>${d==='dark'?t('dark'):t('light')}</span>`}
+ const ic={dark:svg('moon'),light:svg('sun'),rose:'<b style="font-size:20px;line-height:1">🌸</b>',sage:'<b style="font-size:20px;line-height:1">🌿</b>'},nm={dark:t('dark'),light:t('light'),rose:'Rose',sage:'Sage'};
+ document.getElementById('themeBtn').innerHTML=ic[d]+`<span>${nm[d]}</span>`;
+ try{const m=document.querySelector('meta[name=theme-color]');if(m)m.content={dark:'#1c1f2b',light:'#111a66',rose:'#c70852',sage:'#005688'}[d]}catch(e){}}
 function chrome(){
  document.getElementById('sub').textContent=t('sub');
  document.querySelectorAll('#uiSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ui===S.ui));document.documentElement.lang=S.ui;window.sghInstallLabel&&window.sghInstallLabel();window.sghClimb&&window.sghClimb();
@@ -427,7 +431,7 @@ document.addEventListener('click',e=>{
  if(d.opt&&S.mq&&!S.mq.pick){S.mq.pick=d.opt;S.tot++;if(d.opt===S.mq.a.id){S.ok++;if(!isL(d.opt))toggleL(d.opt)}}
  if(b.id==='flash'){S.flip=!S.flip}
  if(b.id==='nextQ'){newQ()}
- if(b.id==='themeBtn'){S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save()}
+ if(b.id==='themeBtn'){const o=['light','dark','rose','sage'];S.theme=o[(o.indexOf(document.documentElement.dataset.theme)+1)%o.length];save()}
  if(b.id==='playAll'){sayAll(convLines(S.conv).map(x=>x.tx),L().code);return}
  render();
 });
