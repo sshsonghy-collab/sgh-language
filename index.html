@@ -239,7 +239,7 @@ function applyTheme(){const d=S.theme||(matchMedia('(prefers-color-scheme: dark)
  document.getElementById('themeBtn').innerHTML=(d==='dark'?svg('moon'):svg('sun'))+`<span>${d==='dark'?t('dark'):t('light')}</span>`}
 function chrome(){
  document.getElementById('sub').textContent=t('sub');
- document.querySelectorAll('#uiSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ui===S.ui));
+ document.querySelectorAll('#uiSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ui===S.ui));document.documentElement.lang=S.ui;window.sghInstallLabel&&window.sghInstallLabel();
  document.getElementById('langs').innerHTML=ORDER.map(k=>{const l=D.L[k];return`<button class="lg raise ${k===S.lang?'on':''}" data-lang="${k}"><i class="${l.cls}">${l.glyph}</i><span>${S.ui==='km'?l.km:l.en}</span></button>`}).join('');
  document.getElementById('tabs').innerHTML=['home','words','conv','gram','quiz','dict'].map(k=>`<button class="${k===S.tab?'on':''}" data-tab="${k}">${svg(k)}<span>${t(k)}</span></button>`).join('');
  applyTheme();
@@ -419,8 +419,11 @@ render();
  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  var embedded=/claude\.ai|claudeusercontent/.test(location.host)||window.top!==window.self;
- function km(){try{return (JSON.parse(localStorage.getItem('sghlang1')||'{}').ui||'km')==='km'}catch(e){return document.documentElement.lang!=='en'}}
+ function km(){try{if(typeof S!=='undefined'&&S.ui)return S.ui!=='en'}catch(e){}return document.documentElement.lang!=='en'}
  function label(){txt.textContent=km()?'ដំឡើង App':'Install app'}
+ window.sghInstallLabel=label;
+ try{new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}
+ label();
  if(standalone||embedded)return;
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;label();btn.hidden=false});
  window.addEventListener('appinstalled',function(){btn.hidden=true;dp=null});
