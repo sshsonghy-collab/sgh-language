@@ -176,6 +176,29 @@ details summary{cursor:pointer;font-weight:600}
 </style>
 <nav class="tabs raise" id="tabs" aria-label="Sections"></nav>
 
+<script>
+(function(){
+ var live=/onrender\.com$/.test(location.hostname);
+ var last={};
+ function send(o){if(!live)return;var g=window.goatcounter;if(g&&g.count){try{g.count(o)}catch(e){}}else{(window.__gcq=window.__gcq||[]).push(o)}}
+ window.sghEvent=function(name,title){send({path:name,title:title||name,event:true})};
+ window.sghTrack=function(tab,lang,ui){
+  if(last.tab!==undefined&&tab!==last.tab)send({path:'/'+tab,title:'Tab: '+tab});
+  if(lang!==last.lang)send({path:'lang-'+lang,title:'Language: '+lang,event:true});
+  if(last.ui!==undefined&&ui!==last.ui)send({path:'ui-'+ui,title:'Interface: '+ui,event:true});
+  last={tab:tab,lang:lang,ui:ui};
+ };
+ document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('button');if(!t)return;
+  if(t.id==='installBtn')window.sghEvent('click-install','Install app button');
+  else if(t.classList.contains('heartBtn'))window.sghEvent('click-support','Support heart button');
+  else if(t.id==='copyLink')window.sghEvent('click-copy-link','Copy website link');
+ },true);
+ window.addEventListener('appinstalled',function(){window.sghEvent('app-installed','App installed')});
+ if(live){var sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.setAttribute('data-goatcounter','https://sghlanguage.goatcounter.com/count');
+  sc.onload=function(){var q=window.__gcq||[];window.__gcq=[];q.forEach(send)};document.head.appendChild(sc)}
+})();
+</script>
 <script src="data-common.js"></script>
 <script src="data-ja.js"></script>
 <script src="data-zh.js"></script>
@@ -375,6 +398,7 @@ function render(keepFocus){
  const m=document.getElementById('main');
  m.innerHTML={home:vHome,words:vWords,conv:vConv,gram:vGram,quiz:vQuiz,dict:vDict,support:vSupport}[S.tab]();
  if(S.tab==='dict'&&!DICT&&!dictLoading)loadDict();
+ try{window.sghTrack&&window.sghTrack(S.tab,S.lang,S.ui)}catch(e){}
  if(keepFocus){const q=document.getElementById('q')||document.getElementById('dq');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
 }
 document.addEventListener('click',e=>{
