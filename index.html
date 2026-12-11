@@ -44,18 +44,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .iosTip>div{background:var(--bg);color:var(--ink);border-radius:24px;padding:22px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .iosTip h3{margin:0 0 10px;font-size:19px}.iosTip ol{margin:0 0 16px;padding-left:22px;line-height:1.9}
 .iosTip .close{width:100%;justify-content:center;background:#e0245e;color:#fff}
-.stairs{display:block;width:100%;padding:10px 8px 6px;border-radius:24px;margin-bottom:18px;cursor:pointer;text-align:left}
-.stairs svg{display:block;width:100%;height:auto}
-@keyframes stClimb{0%{transform:translate(0,0)}14%{transform:translate(60px,-22px)}28%{transform:translate(120px,-44px)}42%{transform:translate(180px,-66px)}56%,100%{transform:translate(240px,-88px)}}
-@keyframes stBeat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.18)}45%{transform:scale(1.12)}}
-@keyframes stSay{0%,55%{opacity:0;transform:scale(.85)}62%,96%{opacity:1;transform:scale(1)}100%{opacity:0}}
-@keyframes stBlink{0%,100%{opacity:.3}50%{opacity:.9}}
-@keyframes stHalo{0%,100%{opacity:.2}50%{opacity:.55}}
-@keyframes stReach{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
-.st-cl{animation:stClimb 7s ease-in-out infinite}.st-hb{animation:stBeat 1.6s infinite;transform-box:fill-box;transform-origin:center}
-.st-sy{animation:stSay 7s infinite;transform-box:fill-box;transform-origin:right bottom}.st-bk{animation:stBlink 1.2s infinite}.st-hl{animation:stHalo 2s infinite}
-.st-rc{animation:stReach .8s ease-in-out infinite;transform-box:fill-box;transform-origin:left bottom}
-@media (prefers-reduced-motion:reduce){.st-cl{animation:none;transform:translate(240px,-88px)}.st-sy{animation:none;opacity:1}.st-hb,.st-bk,.st-hl,.st-rc{animation:none}}
+#climb{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:6}
+#climb text{font-family:'Kantumruy Pro',system-ui,sans-serif}
 .heartBtn{color:#e0245e;padding:10px 12px}
 .sup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:start}
 .qrbox{background:#fff;border-radius:22px;padding:14px;width:min(100%,280px);margin:0 auto;box-shadow:inset 3px 3px 8px rgba(0,0,0,.12)}
@@ -251,30 +241,16 @@ function applyTheme(){const d=S.theme||(matchMedia('(prefers-color-scheme: dark)
  document.getElementById('themeBtn').innerHTML=(d==='dark'?svg('moon'):svg('sun'))+`<span>${d==='dark'?t('dark'):t('light')}</span>`}
 function chrome(){
  document.getElementById('sub').textContent=t('sub');
- document.querySelectorAll('#uiSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ui===S.ui));document.documentElement.lang=S.ui;window.sghInstallLabel&&window.sghInstallLabel();
+ document.querySelectorAll('#uiSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ui===S.ui));document.documentElement.lang=S.ui;window.sghInstallLabel&&window.sghInstallLabel();window.sghClimb&&window.sghClimb();
  document.getElementById('langs').innerHTML=ORDER.map(k=>{const l=D.L[k];return`<button class="lg raise ${k===S.lang?'on':''}" data-lang="${k}"><i class="${l.cls}">${l.glyph}</i><span>${S.ui==='km'?l.km:l.en}</span></button>`}).join('');
  document.getElementById('tabs').innerHTML=['home','words','conv','gram','quiz','dict'].map(k=>`<button class="${k===S.tab?'on':''}" data-tab="${k}">${svg(k)}<span>${t(k)}</span></button>`).join('');
  applyTheme();
 }
 
-function stairsSVG(){
- const cols=[['#1c2a9c','あ'],['#c0392b','中'],['#6d3fd8','한'],['#0b7a52','A'],['#c2410c','Ñ']];
- const book=(x,y,w,c,g)=>`<g><rect x="${x}" y="${y}" width="${w}" height="20" rx="3" fill="${c}"/><rect x="${x+w-7}" y="${y+3}" width="5" height="14" rx="1" fill="#fff6e0"/><line x1="${x+w-6}" y1="${y+7}" x2="${x+w-3}" y2="${y+7}" stroke="#e6d7b5" stroke-width="1"/><line x1="${x+w-6}" y1="${y+11}" x2="${x+w-3}" y2="${y+11}" stroke="#e6d7b5" stroke-width="1"/><rect x="${x+5}" y="${y}" width="3" height="20" fill="rgba(255,255,255,.28)"/><rect x="${x+11}" y="${y}" width="1.5" height="20" fill="rgba(255,255,255,.22)"/>${g?`<text x="${x+(w-7)/2+5}" y="${y+15}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Noto Sans JP,Noto Sans SC,Noto Sans KR,system-ui,sans-serif">${g}</text>`:''}</g>`;
- let b='';
- for(let i=0;i<5;i++){const x=10+i*60;for(let k=0;k<=i;k++){const y=150-k*22;const [c,g]=cols[(i+k)%5];b+=book(x+(k%2?3:0),y,56,c,k===i?cols[i][1]:'')}}
- const kid=`<g transform="translate(40,150)"><circle cx="0" cy="-22" r="7" fill="var(--acc)"/><line x1="0" y1="-15" x2="0" y2="-4" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><line class="st-rc" x1="0" y1="-12" x2="9" y2="-21" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="-4" x2="-5" y2="0" stroke="var(--acc)" stroke-width="3"/><line x1="0" y1="-4" x2="5" y2="0" stroke="var(--acc)" stroke-width="3"/></g>`;
- const say=S.ui==='km'?'ជួយចុចប៊ូតុងនេះផង!':'Help! Click this button!';
- return`<svg viewBox="0 0 360 180" role="img" aria-label="${S.ui==='km'?'ជួយគាំទ្រ SGH Language':'Support SGH Language'}">${b}
- <g class="st-bk"><rect x="306" y="40" width="50" height="20" rx="3" fill="none" stroke="#e0245e" stroke-width="2" stroke-dasharray="4 3"/><text x="331" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#e0245e">?</text></g>
- <circle class="st-hl" cx="331" cy="18" r="20" fill="#ff8fb0"/>
- <g class="st-hb"><circle cx="331" cy="18" r="15" fill="var(--bg)" stroke="#fff" stroke-width="1.5"/><path transform="translate(320.5,7.5) scale(.88)" d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5c3.4 0 5.5 3.4 4.1 6.7C19.5 16.4 12 21 12 21z" fill="#e0245e"/></g>
- <g class="st-cl">${kid}</g>
- <g class="st-sy"><rect x="128" y="4" width="166" height="28" rx="12" fill="#fff"/><path d="M294 14 l10 4 l-10 4z" fill="#fff"/><text x="211" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#c21a4f" font-family="Kantumruy Pro,system-ui,sans-serif">${say}</text></g>
- </svg>`}
 function vHome(){
  const l=L(),all=words(),n=new Date(),day=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);const w=all[(day*7)%all.length];
  const ln=(S.learned[S.lang]||[]).length;
- return`<button class="stairs raise" data-tab="support" aria-label="${S.ui==='km'?'ជួយគាំទ្រ':'Support'}">${stairsSVG()}</button><section class="card raise hero"><h2>${t('h1')}<em>${S.ui==='km'?l.km:l.en}</em></h2><p>${t('hp')}</p>
+ return`<section class="card raise hero"><h2>${t('h1')}<em>${S.ui==='km'?l.km:l.en}</em></h2><p>${t('hp')}</p>
  <div class="btns"><button class="btn pri" data-go="words">${t('start')}</button><button class="btn raise" data-go="quiz">${t('test')}</button></div>
  <div class="tags">${ORDER.map(k=>`<span class="tag raise">${esc(D.L[k].name)} · ${esc(D.L[k].lvn.join(' / '))}</span>`).join('')}</div></section>
  <div class="stats"><div class="stat raise"><b>${all.length}</b><span>${t('nw')}</span></div><div class="stat raise"><b>${D.conv.length}</b><span>${t('nc')}</span></div><div class="stat raise"><b>${l.g.length}</b><span>${t('ng')}</span></div><button class="stat raise" data-go="dict" style="font:inherit;color:inherit"><b>10,000</b><span>${t('dict_n')}</span></button></div>
@@ -383,7 +359,7 @@ const QUOTES=[
 let qi=0;
 function vSupport(){
  const q=QUOTES[qi%QUOTES.length];
- return`<div class="sup"><div class="stairs inset" style="cursor:default">${stairsSVG()}</div>
+ return`<div class="sup">
  <section class="card raise center"><h2 style="margin:0 0 8px;font-size:clamp(24px,5vw,32px);line-height:1.2">${t('supT')}</h2><p class="mean" style="margin:0 0 18px">${t('supP')}</p>
  <div class="khqrbar">KHQR</div><div class="qrbox"><img src="khqr.png" alt="KHQR" width="340" height="340"></div>
  <p class="small center" style="margin:12px 0 0">${t('supScan')}</p>
@@ -465,6 +441,74 @@ render();
   d.addEventListener('click',function(ev){if(ev.target===d||ev.target.closest('.close'))d.remove()});
   document.body.appendChild(d);
  });
+})();
+</script>
+<script>
+(function(){
+ var NS='http://www.w3.org/2000/svg',svg=null,tmr=null;
+ var COLS=['#1c2a9c','#c0392b','#6d3fd8','#0b7a52','#c2410c'];
+ function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+ function isKm(){try{if(typeof S!=='undefined'&&S.ui)return S.ui!=='en'}catch(e){}return document.documentElement.lang!=='en'}
+ function draw(){
+  var heart=document.querySelector('.heartBtn'),ins=document.getElementById('installBtn'),seg=document.getElementById('uiSeg');
+  var base=(ins&&!ins.hidden&&ins.offsetWidth)?ins:seg;
+  if(svg){svg.remove();svg=null}
+  if(!heart||!base||!heart.offsetWidth)return;
+  var sx=window.scrollX,sy=window.scrollY,H=heart.getBoundingClientRect(),B=base.getBoundingClientRect();
+  var hx=H.left+H.width/2+sx,hb=H.bottom+sy,top=B.top+sy;
+  var x0=B.left+B.width*0.5+sx, x1=hx-4, dy=top-(hb+3);
+  if(dy<18||x1-x0<30){x0=Math.min(x0,x1-40)}
+  if(dy<14)return;
+  var n=4,bh=Math.min(9,dy/(n+1)),bw=Math.max(12,Math.min(18,(x1-x0)/n));
+  var start=x1-bw*n;
+  svg=el('svg',{id:'climb','aria-hidden':'true'});document.body.appendChild(svg);
+  for(var i=0;i<n;i++){
+   for(var k=0;k<=i;k++){
+    var bx=start+i*bw+(k%2?1:0),by=top-(k+1)*bh,c=COLS[(i+k)%5];
+    el('rect',{x:bx,y:by,width:bw-1.5,height:bh-1,rx:1.5,fill:c},svg);
+    el('rect',{x:bx+bw-5,y:by+1.5,width:2.5,height:Math.max(1,bh-4),fill:'#fff6e0'},svg);
+    el('rect',{x:bx+2,y:by,width:1.2,height:bh-1,fill:'rgba(255,255,255,.35)'},svg);
+   }
+  }
+  var mx=start+n*bw,my=top-(n+1)*bh;
+  var miss=el('rect',{x:mx,y:my,width:bw-1.5,height:bh-1,rx:1.5,fill:'none',stroke:'#e0245e','stroke-width':1.2,'stroke-dasharray':'2 2'},svg);
+  el('animate',{attributeName:'opacity',values:'.25;1;.25',dur:'1.2s',repeatCount:'indefinite'},miss);
+  // climber
+  var g=el('g',{},svg),s=Math.max(.55,Math.min(.8,bh/11));
+  var kid=el('g',{transform:'scale('+s+')'},g);
+  var col='var(--acc)';
+  el('circle',{cx:0,cy:-21,r:5,fill:col},kid);
+  el('line',{x1:0,y1:-16,x2:0,y2:-6,stroke:col,'stroke-width':3.2,'stroke-linecap':'round'},kid);
+  var arm=el('line',{x1:0,y1:-13,x2:7,y2:-20,stroke:col,'stroke-width':2.4,'stroke-linecap':'round'},kid);
+  el('animateTransform',{attributeName:'transform',type:'rotate',values:'0 0 -13;-28 0 -13;0 0 -13',dur:'.7s',repeatCount:'indefinite'},arm);
+  el('line',{x1:0,y1:-6,x2:-3.5,y2:0,stroke:col,'stroke-width':2.4,'stroke-linecap':'round'},kid);
+  el('line',{x1:0,y1:-6,x2:3.5,y2:0,stroke:col,'stroke-width':2.4,'stroke-linecap':'round'},kid);
+  var pts=[],kt=[];
+  pts.push((start-bw*0.8)+','+top);
+  for(var j=0;j<n;j++)pts.push((start+j*bw+bw/2)+','+(top-(j+1)*bh));
+  pts.push(pts[pts.length-1]);pts.push(pts[pts.length-1]);pts.push(pts[0]);
+  kt='0;.12;.24;.36;.48;.62;.94;1';
+  el('animateTransform',{attributeName:'transform',type:'translate',values:pts.join(';'),keyTimes:kt,dur:'8s',repeatCount:'indefinite',calcMode:'linear'},g);
+  // speech bubble
+  var txt=isKm()?'ជួយចុចប៊ូតុងនេះផង!':'Help! Click this button!';
+  var bg=el('g',{opacity:0},svg);
+  var by2=H.top+sy+H.height/2;
+  var t=el('text',{x:0,y:0,'font-size':11,'font-weight':700,fill:'#c21a4f'},bg);t.textContent=txt;
+  var tw=t.getComputedTextLength?t.getComputedTextLength():txt.length*6;
+  var rx=H.left+sx-10-tw-14;
+  el('rect',{x:rx,y:by2-11,width:tw+14,height:22,rx:11,fill:'#fff',stroke:'rgba(224,36,94,.25)'},bg).parentNode.insertBefore(bg.lastChild,t);
+  el('path',{d:'M'+(rx+tw+13)+' '+(by2-4)+' l7 4 l-7 4z',fill:'#fff'},bg);
+  t.setAttribute('x',rx+7);t.setAttribute('y',by2+4);
+  el('animate',{attributeName:'opacity',values:'0;0;1;1;0;0',keyTimes:'0;.5;.54;.9;.94;1',dur:'8s',repeatCount:'indefinite'},bg);
+ }
+ function later(){clearTimeout(tmr);tmr=setTimeout(draw,60)}
+ window.sghClimb=later;
+ window.addEventListener('resize',later);
+ window.addEventListener('load',later);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+ try{new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']})}catch(e){}
+ try{var ib=document.getElementById('installBtn');new MutationObserver(later).observe(ib,{attributes:true,attributeFilter:['hidden']})}catch(e){}
+ later();
 })();
 </script>
 <script>try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}</script>
