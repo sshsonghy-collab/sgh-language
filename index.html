@@ -40,6 +40,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #langs .lg span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #langs .lg i{width:34px;height:34px;font-size:16px}
 @media(max-width:370px){.toprow{gap:7px}.toprow .seg button{padding:8px 10px}.toprow .installBtn{font-size:14px}.toprow .installBtn svg{display:none}#shareBtn{width:46px;height:46px}#langs .lg{font-size:11px}#langs .lg i{width:30px;height:30px;font-size:15px}}
+.fbar{display:grid;gap:10px;margin-bottom:16px}
+.dd{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;border-radius:18px;padding:6px 26px 7px 12px;cursor:pointer}
+.dd small{font-size:11px;line-height:1.3;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--acc);font:inherit;font-size:14px;font-weight:700;padding:0;margin:0;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;outline:none;cursor:pointer}
+.dd::after{content:"";position:absolute;right:11px;top:50%;width:7px;height:7px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.dd:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.fbar #dallBtn{justify-content:center}
+@media(max-width:380px){.fbar{gap:7px}.dd{padding:5px 22px 6px 9px}.dd select{font-size:13px}.dd::after{right:8px}}
 </style>
 </head>
 <body>
@@ -277,6 +285,14 @@ const sp=s=>{const i=s.indexOf('|');return i<0?[s,'']:[s.slice(0,i),s.slice(i+1)
 function words(code){const l=D.L[code||S.lang],out=[];D.cats.forEach(c=>{l.w[c.id].forEach((s,i)=>{const[w,r]=sp(s);out.push({id:c.id+'-'+i,cat:c.id,lv:c.lv||1,w,r,en:c.w[i][0],km:c.w[i][1]})})});return out}
 const lvOk=x=>S.lv==='all'||(x.lv||1)===S.lv;
 const lvName=(n,code)=>(D.L[code||S.lang].lvn||['1','2'])[n-1];
+const CAP={src:['ប្រភព','Source'],lv:['កម្រិត','Level'],cat:['ប្រធានបទ','Topic'],qcat:['ប្រធានបទ','Topic'],band:['ក្រុមពាក្យ','Range'],mode:['របៀប','Mode'],conv:['សន្ទនា','Conversation'],dl:['អក្សរ','Letter']};
+const dd=(k,cur,opts)=>`<label class="dd raise"><small>${CAP[k][S.ui==='km'?0:1]}</small><select data-dd="${k}">${opts.map(([v,n])=>`<option value="${esc(String(v))}" ${String(v)===String(cur)?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
+const fbar=(...items)=>{const it=items.filter(Boolean);return`<div class="fbar" style="grid-template-columns:repeat(${it.length},minmax(0,1fr))">${it.join('')}</div>`};
+const ddSrc=()=>dd('src',S.src,[['lesson',t('sLesson')],['top',t('sTop')],['mine',t('sMine')+' ('+S.mine.length+')']]);
+const ddLv=()=>dd('lv',S.lv,[['all',t('lvAll')],[1,lvName(1)],[2,lvName(2)],[3,lvName(3)]]);
+const ddCat=(cur,attr)=>dd(attr,cur,[['all',t('allc')],...D.cats.filter(lvOk).map(c=>[c.id,S.ui==='km'?c.km:c.en])]);
+const ddBand=()=>dd('band',S.band,[[0,t('allc')],...[1,2,3,4,5,6,7,8,9,10].map(b=>[b,(b-1)*100+1+'–'+b*100])]);
+const ddMode=()=>dd('mode',S.mode,[['fl',t('fl')],['mc',t('mc')]]);
 const lvSeg=()=>`<div class="row"><div class="seg inset" style="flex-wrap:wrap">${[['all',t('lvAll')],[1,lvName(1)],[2,lvName(2)],[3,lvName(3)]].map(([v,n])=>`<button data-lv="${v}" class="${S.lv===v?'on':''}">${esc(n)}</button>`).join('')}</div></div>`;
 const isL=(id,code)=>(S.learned[code||S.lang]||[]).includes(id);
 function toggleL(id){const a=S.learned[S.lang]=S.learned[S.lang]||[];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save()}
@@ -314,7 +330,7 @@ function vHome(){
  <p class="small">${t('tts')}</p>`}
 
 function catChips(cur,attr){const cs=D.cats.filter(lvOk);return`<div class="chips"><button class="chip ${cur==='all'?'on':'raise'}" data-${attr}="all">${t('allc')}</button>${cs.map(c=>`<button class="chip ${cur===c.id?'on':'raise'}" data-${attr}="${c.id}">${esc(S.ui==='km'?c.km:c.en)}</button>`).join('')}</div>`}
-const srcSeg=()=>`<div class="row"><div class="seg inset seg3">${[['lesson',t('sLesson')],['top',t('sTop')],['mine',t('sMine')+' ('+S.mine.length+')']].map(([v,n])=>`<button data-src="${v}" class="${S.src===v?'on':''}">${esc(n)}</button>`).join('')}</div></div>`;
+const srcSeg=()=>fbar(ddSrc());
 function dToW(o,i){const tg=dTarget(o.e,S.lang)||{w:o.e[0],r:''};return{id:'d-'+o.e[0],w:tg.w,r:tg.r,en:o.e[0],km:o.e[1],cat:'b'+(Math.floor(i/100)+1),lv:1}}
 function topWords(){if(!DICT)return[];return DICT.filter(o=>S.lang==='en'||dTarget(o.e,S.lang).w).slice(0,1000).map(dToW)}
 function mineWords(){if(!DICT)return[];const m=new Map(DICT.map(o=>[o.e[0],o]));return S.mine.map(k=>m.get(k)).filter(Boolean).map((o,i)=>{const w=dToW(o,i);w.cat='mine';return w})}
@@ -327,21 +343,21 @@ function vWords(){
  let list=all.filter(w=>S.src==='top'?(S.band===0||w.cat==='b'+S.band):S.src==='mine'?true:(S.cat==='all'||w.cat===S.cat));
  if(q)list=all.filter(w=>[w.w,w.r,w.en,w.km].join(' ').toLowerCase().includes(q));
  if(S.src==='mine'&&!all.length)return srcSeg()+`<p class="empty">${t('mineEmpty')}</p>`;
- return`${srcSeg()}${S.src==='lesson'?lvSeg():''}<div class="search inset">${svg('srch')}<input id="q" type="search" value="${esc(S.q)}" placeholder="${t('find')}" autocomplete="off"></div>
- ${q?'':S.src==='lesson'?catChips(S.cat,'cat'):S.src==='top'?bandChips():''}
+ return`${fbar(ddSrc(),S.src==='lesson'?ddLv():'',S.src==='lesson'?ddCat(S.cat,'cat'):S.src==='top'?ddBand():'')}<div class="search inset">${svg('srch')}<input id="q" type="search" value="${esc(S.q)}" placeholder="${t('find')}" autocomplete="off"></div>
+ 
  <div class="words" id="wlist">${list.length?list.map(w=>`<article class="wc raise"><div class="w ${l.cls}">${esc(w.w)}</div>${w.r?`<div class="rd">${esc(w.r)}</div>`:''}${mean1(w.en,w.km)}
  <div class="acts"><button class="ic raise" data-say="${esc(w.w)}" aria-label="Play">${svg('spk')}</button><button class="ic ${isL(w.id)?'inset on':'raise'}" data-learn="${w.id}" aria-label="${t('mark')}" title="${t('mark')}">${svg('chk')}</button></div></article>`).join(''):`<p class="empty">${t('none')}</p>`}</div>`}
 
 function vConv(){
  const l=L(),idx=D.conv.map((c,i)=>i).filter(i=>lvOk(D.conv[i]));if(!idx.includes(S.conv))S.conv=idx[0];const lines=convLines(S.conv);
- return`${lvSeg()}<div class="chips">${idx.map(i=>[D.conv[i],i]).map(([c,i])=>`<button class="chip ${i===S.conv?'on':'raise'}" data-conv="${i}">${esc(S.ui==='km'?c.km:c.en)}</button>`).join('')}</div>
+ return`${fbar(ddLv(),dd('conv',S.conv,idx.map(i=>[i,S.ui==='km'?D.conv[i].km:D.conv[i].en])))}
  <div class="sec-t">${esc(S.ui==='km'?D.conv[S.conv].km:D.conv[S.conv].en)}<button class="pill raise" id="playAll">${svg('play')}<span>${t('playall')}</span></button></div>
  <section class="card inset">${lines.map((x,i)=>`<div class="bub ${i%2?'b':'raise'}"><div class="who">${i%2?'B':'A'}</div><div class="tx ${l.cls}">${esc(x.tx)}</div>${x.r?`<div class="rd">${esc(x.r)}</div>`:''}${mean1(x.en,x.km)}
  <button class="ic raise" data-say="${esc(x.tx)}" aria-label="Play">${svg('spk')}</button></div>`).join('')}</section>`}
 
 function vGram(){
  const l=L();
- return lvSeg()+l.g.filter(lvOk).map((g,i)=>`<section class="gcard raise"><span class="tag inset" style="display:inline-block;margin-bottom:10px">${esc(lvName(g.lv||1))}</span><h3>${i+1}. ${esc(S.ui==='km'?g.km:g.en)}</h3><div class="km">${esc(S.ui==='km'?g.en:g.km)}</div>
+ return fbar(ddLv())+l.g.filter(lvOk).map((g,i)=>`<section class="gcard raise"><span class="tag inset" style="display:inline-block;margin-bottom:10px">${esc(lvName(g.lv||1))}</span><h3>${i+1}. ${esc(S.ui==='km'?g.km:g.en)}</h3><div class="km">${esc(S.ui==='km'?g.en:g.km)}</div>
  <div class="pat inset ${l.cls}">${t('pattern')}: ${esc(g.p)}</div>
  ${mean(g.xe,g.xk)}
  ${g.ex.map(e=>`<div class="ex"><div><div class="tx ${l.cls}">${esc(e[0])}</div>${e[1]?`<div class="rd">${esc(e[1])}</div>`:''}${mean1(e[2],e[3])}</div><button class="ic raise" data-say="${esc(e[0])}" aria-label="Play">${svg('spk')}</button></div>`).join('')}
@@ -353,7 +369,7 @@ function vQuiz(){
  const l=L(),p=pool();
  if(S.src!=='lesson'&&!DICT){if(!dictLoading)loadDict();return srcSeg()+`<p class="empty">${dictErr?t('derr'):t('dload')}</p>`}
  if(pool().length<4)return srcSeg()+`<p class="empty">${S.src==='mine'?t('mineEmpty'):t('needMore')}</p>`;
- let h=`${srcSeg()}${S.src==='lesson'?lvSeg():''}<div class="row"><div class="seg inset"><button data-mode="fl" class="${S.mode==='fl'?'on':''}">${t('fl')}</button><button data-mode="mc" class="${S.mode==='mc'?'on':''}">${t('mc')}</button></div></div>${S.src==='lesson'?catChips(S.quizCat,'qcat'):S.src==='top'?bandChips():''}`;
+ let h=fbar(ddSrc(),S.src==='lesson'?ddLv():'',S.src==='lesson'?ddCat(S.quizCat,'qcat'):S.src==='top'?ddBand():'',ddMode());
  if(S.mode==='fl'){S.fi=((S.fi%p.length)+p.length)%p.length;const w=p[S.fi];
   h+=`<button class="flash raise" id="flash"><div class="big ${l.cls}">${esc(w.w)}</div>${S.flip?`<div class="rd">${esc(w.r)}</div>${mean(w.en,w.km)}`:`<div class="hint">${t('tap')}</div>`}</button>
   <div class="nav2"><button class="round raise" data-fl="-1" aria-label="Previous">${svg('prev')}</button>
@@ -389,8 +405,7 @@ function dictResults(){const box=document.getElementById('dres');if(!box||!DICT)
 function vDict(){
  const head=`<section class="card raise" style="padding-bottom:18px"><h2 style="margin:0 0 6px;font-size:clamp(26px,5vw,36px);line-height:1.15">${t('dict')}</h2><p class="mean" style="margin:0 0 16px">${t('dsub')}</p>
  <form id="dform" class="search inset" style="margin-bottom:14px" role="search">${svg('srch')}<input id="dq" type="search" value="${esc(S.dq)}" placeholder="${t('dfind')}" autocomplete="off" enterkeyhint="search"><button class="btn pri" type="submit" style="min-height:40px;padding:8px 18px">${t('dbtn')}</button></form>
- <div class="row" style="margin:0"><button class="pill ${S.dall?'inset':'raise'}" id="dallBtn" style="${S.dall?'color:var(--acc)':''}">${svg('chk')}<span>${t('dall')}</span></button></div></section>
- <div class="chips" aria-label="A-Z">${'abcdefghijklmnopqrstuvwxyz'.split('').map(c=>`<button class="chip ${S.dletter===c&&!S.dq?'on':'raise'}" data-dl="${c}" style="min-width:42px">${c.toUpperCase()}</button>`).join('')}</div>`;
+ <div class="fbar" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0">${dd('dl',S.dq?'':S.dletter,[['','A–Z'],...'abcdefghijklmnopqrstuvwxyz'.split('').map(c=>[c,c.toUpperCase()])])}<button class="pill ${S.dall?'inset':'raise'}" id="dallBtn" style="${S.dall?'color:var(--acc)':''}">${svg('chk')}<span>${t('dall')}</span></button></div></section>`;
  const body=DICT?`<div id="dres"></div>`:`<p class="empty">${dictErr?t('derr'):t('dload')}</p>`;
  const foot=`<details class="small" style="margin-top:24px"><summary>${t('dsrc')}</summary><p>${t('dnote')}</p><p>English–Khmer: SGH Language. Japanese: Japanese WordNet (NICT) via Open Multilingual Wordnet. Chinese: CC-CEDICT (CC BY-SA 4.0). Korean: Kengdic (CC BY-SA / LGPL). Spanish: Multilingual Central Repository (CC BY 3.0). English word list ranked with wordfreq; WordNet © Princeton University.</p></details>`;
  setTimeout(dictResults,0);
@@ -429,6 +444,9 @@ function render(keepFocus){
  try{window.sghTrack&&window.sghTrack(S.tab,S.lang,S.ui)}catch(e){}
  if(keepFocus){const q=document.getElementById('q')||document.getElementById('dq');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
 }
+document.addEventListener('change',e=>{const sel=e.target.closest&&e.target.closest('select[data-dd]');if(!sel)return;const k=sel.dataset.dd,v=sel.value;
+ if(k==='dl'){S.dletter=v;S.dq='';S.dn=40;render();return}
+ const b=document.createElement('button');b.dataset[k]=v;b.style.display='none';document.body.appendChild(b);b.click();b.remove();});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.say!==undefined){say(d.say);return}
