@@ -46,11 +46,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .dd select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--acc);font:inherit;font-size:13px;font-weight:700;line-height:40px;height:40px;padding:0;margin:0;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;outline:none;cursor:pointer}
 .dd::after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .dd:focus-within{outline:2px solid var(--acc);outline-offset:2px}
-.fbar #dallBtn{justify-content:center;height:40px;min-height:40px;padding:0 12px;font-size:13px}
+.fbar #dallBtn{white-space:nowrap;overflow:hidden;justify-content:center;height:40px;min-height:40px;padding:0 12px;font-size:13px}
 #langs.langs{padding:4px 0 14px;gap:7px}
 #langs .lg{padding:6px 2px 5px;gap:3px;border-radius:16px}
 #langs .lg i{width:28px;height:28px;font-size:14px}
 @media(max-width:380px){.fbar{gap:6px}.dd{padding:0 19px 0 9px;height:38px}.dd select{font-size:12px;height:38px;line-height:38px}.dd::after{right:8px}}
+.tts textarea{width:100%;box-sizing:border-box;border:0;border-radius:18px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);resize:vertical;min-height:84px;outline:none}
+.tts textarea:focus{outline:2px solid var(--acc);outline-offset:2px}
+.ttsBtns svg{width:20px;height:20px;flex:none}.ttsBtns{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}.ttsBtns .btn{min-height:44px;padding:8px 16px;display:flex;align-items:center;justify-content:center;gap:6px}
 </style>
 </head>
 <body>
@@ -265,13 +268,13 @@ const IC={
 };
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const T={
- km:{home:'ទំព័រដើម',words:'ពាក្យ',conv:'សន្ទនា',gram:'វេយ្យាករណ៍',quiz:'តេស្ត',dict:'វចនានុក្រម',support:'គាំទ្រ',supT:'គាំទ្រអ្នកអភិវឌ្ឍ',supP:'SGH Language ឥតគិតថ្លៃសម្រាប់សិស្សគ្រប់គ្នា។ បើអ្នកចង់ជួយឲ្យយើងបន្ថែមមេរៀន និងពាក្យថ្មីៗ អ្នកអាចបរិច្ចាគតាម KHQR ខាងក្រោម។ ចំនួនប៉ុន្មានក៏បាន!',supScan:'ស្កេនដោយកម្មវិធីធនាគារណាមួយដែលគាំទ្រ KHQR (ABA, ACLEDA, Wing, …)',shareT:'ចែករំលែកគេហទំព័រនេះ',shareP:'បង្ហាញ QR នេះឲ្យមិត្តភក្តិ — គេគ្រាន់តែស្កេន ក៏អាចបើក SGH Language បានភ្លាម។',copyLink:'ចម្លងតំណ',copied:'បានចម្លង!',nextQ:'សារអរគុណមួយទៀត',sLesson:'មេរៀន',sTop:'ពាក្យ ១០០០',sMine:'ពាក្យរបស់ខ្ញុំ',addStudy:'+ រៀន',inStudy:'✓ កំពុងរៀន',mineEmpty:'មិនទាន់មានពាក្យទេ។ ចូលទៅ វចនានុក្រម ហើយចុច "+ រៀន" ដើម្បីបន្ថែមពាក្យមកទីនេះ។',needMore:'ត្រូវការយ៉ាងហោចណាស់ ៤ ពាក្យ ដើម្បីធ្វើតេស្ត។',dsub:'ពាក្យ ១០,០០០ ជាមួយការបកប្រែ ខ្មែរ · English · 日本語 · 中文 · 한국어 · Español',dfind:'ខ្មែរ / English / 日本語 / 中文 / 한국어',dbtn:'ស្វែងរក',dload:'កំពុងផ្ទុកវចនានុក្រម…',derr:'មិនអាចផ្ទុកវចនានុក្រមបានទេ។ សូមព្យាយាមម្តងទៀត។',dmore:'បង្ហាញបន្ថែម',dall:'ភាសាទាំង ៥',dfound:'លទ្ធផល',dnote:'ការបកប្រែជាភាសាជប៉ុន ចិន កូរ៉េ និងអេស្ប៉ាញ ភាគច្រើនត្រូវបានផ្គូផ្គងដោយស្វ័យប្រវត្តិពីវចនានុក្រមបើកចំហ ដូច្នេះអាចមានកំហុសខ្លះ។ ពាក្យក្នុងមេរៀន និងពាក្យជាមូលដ្ឋានត្រូវបានពិនិត្យដោយដៃ។',dsrc:'ប្រភព',dict_n:'ពាក្យក្នុងវចនានុក្រម',sub:'រៀនភាសា ៥ · បកប្រែ ខ្មែរ & English',
+ km:{ttsT:'អក្សរ → សំឡេង',ttsP:'វាយ ឬបិទភ្ជាប់ពាក្យ ឃ្លា ជាភាសាណាមួយ រួចចុចស្តាប់។',ttsPh:'ឧ. こんにちは / 你好 / 안녕하세요 / Hello / Hola',ttsAuto:'ស្វ័យប្រវត្តិ',ttsSlow:'យឺត',ttsNorm:'ធម្មតា',ttsFast:'លឿន',ttsPlay:'ស្តាប់',ttsStop:'ឈប់',ttsEmpty:'សូមវាយអក្សរជាមុនសិន។',ttsNo:'Browser នេះមិនគាំទ្រសំឡេងទេ។',ttsNoKm:'ទូរស័ព្ទនេះមិនទាន់មានសំឡេងខ្មែរ — ដំឡើង Khmer voice ក្នុង Settings ឬប្រើ Chrome។',ttsNoVoice:'ទូរស័ព្ទនេះមិនទាន់មានសំឡេងសម្រាប់ភាសានេះ។',ttsDet:'រកឃើញភាសា៖',home:'ទំព័រដើម',words:'ពាក្យ',conv:'សន្ទនា',gram:'វេយ្យាករណ៍',quiz:'តេស្ត',dict:'វចនានុក្រម',support:'គាំទ្រ',supT:'គាំទ្រអ្នកអភិវឌ្ឍ',supP:'SGH Language ឥតគិតថ្លៃសម្រាប់សិស្សគ្រប់គ្នា។ បើអ្នកចង់ជួយឲ្យយើងបន្ថែមមេរៀន និងពាក្យថ្មីៗ អ្នកអាចបរិច្ចាគតាម KHQR ខាងក្រោម។ ចំនួនប៉ុន្មានក៏បាន!',supScan:'ស្កេនដោយកម្មវិធីធនាគារណាមួយដែលគាំទ្រ KHQR (ABA, ACLEDA, Wing, …)',shareT:'ចែករំលែកគេហទំព័រនេះ',shareP:'បង្ហាញ QR នេះឲ្យមិត្តភក្តិ — គេគ្រាន់តែស្កេន ក៏អាចបើក SGH Language បានភ្លាម។',copyLink:'ចម្លងតំណ',copied:'បានចម្លង!',nextQ:'សារអរគុណមួយទៀត',sLesson:'មេរៀន',sTop:'ពាក្យ ១០០០',sMine:'ពាក្យរបស់ខ្ញុំ',addStudy:'+ រៀន',inStudy:'✓ កំពុងរៀន',mineEmpty:'មិនទាន់មានពាក្យទេ។ ចូលទៅ វចនានុក្រម ហើយចុច "+ រៀន" ដើម្បីបន្ថែមពាក្យមកទីនេះ។',needMore:'ត្រូវការយ៉ាងហោចណាស់ ៤ ពាក្យ ដើម្បីធ្វើតេស្ត។',dsub:'ពាក្យ ១០,០០០ ជាមួយការបកប្រែ ខ្មែរ · English · 日本語 · 中文 · 한국어 · Español',dfind:'ខ្មែរ / English / 日本語 / 中文 / 한국어',dbtn:'ស្វែងរក',dload:'កំពុងផ្ទុកវចនានុក្រម…',derr:'មិនអាចផ្ទុកវចនានុក្រមបានទេ។ សូមព្យាយាមម្តងទៀត។',dmore:'បង្ហាញបន្ថែម',dall:'ភាសាទាំង ៥',dfound:'លទ្ធផល',dnote:'ការបកប្រែជាភាសាជប៉ុន ចិន កូរ៉េ និងអេស្ប៉ាញ ភាគច្រើនត្រូវបានផ្គូផ្គងដោយស្វ័យប្រវត្តិពីវចនានុក្រមបើកចំហ ដូច្នេះអាចមានកំហុសខ្លះ។ ពាក្យក្នុងមេរៀន និងពាក្យជាមូលដ្ឋានត្រូវបានពិនិត្យដោយដៃ។',dsrc:'ប្រភព',dict_n:'ពាក្យក្នុងវចនានុក្រម',sub:'រៀនភាសា ៥ · បកប្រែ ខ្មែរ & English',
   h1:'រៀនភាសា ៥ ',h1b:'ងាយ និងសប្បាយ',hp:'ពាក្យ ការសន្ទនា វេយ្យាករណ៍ និងឧទាហរណ៍ សម្រាប់សិស្ស និស្សិត និងអ្នកចង់រៀនភាសា — គ្រប់ពាក្យមានការបកប្រែជាភាសាអង់គ្លេស និងខ្មែរ ព្រមទាំងសំឡេងអាន។',
   start:'ចាប់ផ្តើមរៀន',test:'សាកល្បងខ្លួនឯង',wod:'ពាក្យប្រចាំថ្ងៃ',all:'ភាសាទាំង ៥',learned:'បានរៀន',nw:'ពាក្យ',nc:'សន្ទនា',ng:'មេរៀនវេយ្យាករណ៍',
   find:'ស្វែងរកពាក្យ (ខ្មែរ / English / ពាក្យដើម)',allc:'ទាំងអស់',none:'រកមិនឃើញពាក្យនេះទេ',playall:'ស្តាប់ទាំងអស់',pattern:'រូបមន្ត',
   fl:'Flashcard',mc:'ពហុជ្រើសរើស',tap:'ចុចដើម្បីបង្ហាញអត្ថន័យ',know:'ខ្ញុំចាំហើយ',q:'តើពាក្យនេះមានន័យថាអ្វី?',nextq:'សំណួរបន្ទាប់',score:'ពិន្ទុ',
   lvAll:'គ្រប់កម្រិត',lv:'កម្រិត',tts:'ចុចប៊ូតុងសំឡេង ដើម្បីស្តាប់ការបញ្ចេញសំឡេង (អាស្រ័យលើសំឡេងដែលមានក្នុងទូរស័ព្ទរបស់អ្នក)។',light:'ភ្លឺ',dark:'ងងឹត',mark:'សម្គាល់ថាបានរៀន'},
- en:{home:'Home',words:'Words',conv:'Talk',gram:'Grammar',quiz:'Quiz',dict:'Dictionary',support:'Support',supT:'Support the developer',supP:'SGH Language is free for every student. If you would like to help us add more lessons and words, you can donate with the KHQR below. Any amount helps!',supScan:'Scan with any banking app that supports KHQR (ABA, ACLEDA, Wing, …)',shareT:'Share this website',shareP:'Show this QR code to a friend — they just scan it to open SGH Language.',copyLink:'Copy link',copied:'Copied!',nextQ:'Another thank-you',sLesson:'Lessons',sTop:'Top 1000',sMine:'My words',addStudy:'+ Study',inStudy:'✓ Studying',mineEmpty:'No words yet. Open the Dictionary and tap "+ Study" to add words here.',needMore:'Add at least 4 words to take a quiz.',dsub:'10,000 words translated into Khmer · English · 日本語 · 中文 · 한국어 · Español',dfind:'Khmer / English / 日本語 / 中文 / 한국어',dbtn:'Search',dload:'Loading the dictionary…',derr:'Could not load the dictionary. Please try again.',dmore:'Show more',dall:'All 5 languages',dfound:'results',dnote:'Most Japanese, Chinese, Korean and Spanish translations were matched automatically from open dictionaries, so some may be imperfect. Lesson words and core words were checked by hand.',dsrc:'Sources',dict_n:'dictionary words',sub:'5 languages · Khmer & English',
+ en:{ttsT:'Text → Voice',ttsP:'Type or paste a word or sentence in any language, then tap Listen.',ttsPh:'e.g. こんにちは / 你好 / 안녕하세요 / Hello / Hola',ttsAuto:'Auto detect',ttsSlow:'Slow',ttsNorm:'Normal',ttsFast:'Fast',ttsPlay:'Listen',ttsStop:'Stop',ttsEmpty:'Type some text first.',ttsNo:'This browser does not support speech.',ttsNoKm:'This phone has no Khmer voice yet — add a Khmer voice in Settings or use Chrome.',ttsNoVoice:'This phone has no voice for this language yet.',ttsDet:'Detected:',home:'Home',words:'Words',conv:'Talk',gram:'Grammar',quiz:'Quiz',dict:'Dictionary',support:'Support',supT:'Support the developer',supP:'SGH Language is free for every student. If you would like to help us add more lessons and words, you can donate with the KHQR below. Any amount helps!',supScan:'Scan with any banking app that supports KHQR (ABA, ACLEDA, Wing, …)',shareT:'Share this website',shareP:'Show this QR code to a friend — they just scan it to open SGH Language.',copyLink:'Copy link',copied:'Copied!',nextQ:'Another thank-you',sLesson:'Lessons',sTop:'Top 1000',sMine:'My words',addStudy:'+ Study',inStudy:'✓ Studying',mineEmpty:'No words yet. Open the Dictionary and tap "+ Study" to add words here.',needMore:'Add at least 4 words to take a quiz.',dsub:'10,000 words translated into Khmer · English · 日本語 · 中文 · 한국어 · Español',dfind:'Khmer / English / 日本語 / 中文 / 한국어',dbtn:'Search',dload:'Loading the dictionary…',derr:'Could not load the dictionary. Please try again.',dmore:'Show more',dall:'All 5 languages',dfound:'results',dnote:'Most Japanese, Chinese, Korean and Spanish translations were matched automatically from open dictionaries, so some may be imperfect. Lesson words and core words were checked by hand.',dsrc:'Sources',dict_n:'dictionary words',sub:'5 languages · Khmer & English',
   h1:'Learn 5 languages ',h1b:'the easy way',hp:'Vocabulary, conversations, grammar and examples for students and anyone learning a language — every line translated into English and Khmer, with audio.',
   start:'Start learning',test:'Test yourself',wod:'Word of the day',all:'All 5 languages',learned:'learned',nw:'words',nc:'conversations',ng:'grammar lessons',
   find:'Search words (Khmer / English / original)',allc:'All',none:'No matching words',playall:'Play all',pattern:'Pattern',
@@ -405,11 +408,30 @@ function dictList(){const q=fold(S.dq.trim());let list=DICT;
  return list}
 function dictResults(){const box=document.getElementById('dres');if(!box||!DICT)return;const list=dictList();
  box.innerHTML=`<p class="small">${list.length.toLocaleString()} ${t('dfound')}</p><div class="dgrid">${list.slice(0,S.dn).map(dCard).join('')||`<p class="empty">${t('none')}</p>`}</div>${list.length>S.dn?`<div class="btns" style="justify-content:center;margin-top:20px"><button class="btn raise" id="dmore">${t('dmore')}</button></div>`:''}`}
+S.ttsText=S.ttsText||'';S.ttsLang=S.ttsLang||'auto';S.ttsRate=S.ttsRate||'0.85';
+function detectLang(x){if(/[぀-ヿ]/.test(x))return'ja';if(/[가-힯ᄀ-ᇿ]/.test(x))return'ko';if(/[一-鿿]/.test(x))return'zh';if(/[ក-៿]/.test(x))return'km';if(/[ñáéíóú¿¡]/i.test(x))return'es';return'en'}
+const TTSCODE={ja:'ja-JP',zh:'zh-CN',ko:'ko-KR',en:'en-US',es:'es-ES',km:'km-KH'};
+function ttsSpeak(){const synth=window.speechSynthesis,msg=document.getElementById('ttsMsg');if(!synth){if(msg)msg.textContent=t('ttsNo');return}
+ const x=(document.getElementById('ttsText')||{}).value||'';if(!x.trim()){if(msg)msg.textContent=t('ttsEmpty');return}
+ const lg=S.ttsLang==='auto'?detectLang(x):S.ttsLang,code=TTSCODE[lg];synth.cancel();
+ const voices=synth.getVoices(),v=voices.find(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(lg));
+ if(msg)msg.textContent=(!v&&voices.length?(lg==='km'?t('ttsNoKm'):t('ttsNoVoice')):'')||(S.ttsLang==='auto'?t('ttsDet')+' '+({ja:'日本語',zh:'中文',ko:'한국어',en:'English',es:'Español',km:'ខ្មែរ'}[lg]):'');
+ const parts=x.match(/[^。．.!?！？\n]+[。．.!?！？]?/g)||[x];
+ parts.forEach(p=>{p=p.trim();if(!p)return;for(let i=0;i<p.length;i+=180){const u=new SpeechSynthesisUtterance(p.slice(i,i+180));u.lang=code;u.rate=+S.ttsRate;try{if(v)u.voice=v}catch(e){}synth.speak(u)}});
+ try{window.sghEvent&&window.sghEvent('tts-'+lg)}catch(e){}}
+function ttsCard(){const ops=[['auto',t('ttsAuto')],['ja','あ 日本語'],['zh','中 中文'],['ko','한 한국어'],['en','Aa English'],['es','Ñ Español'],['km','ក ខ្មែរ']];
+ return`<section class="card raise tts"><h2 style="margin:0 0 4px;font-size:22px">🔊 ${t('ttsT')}</h2><p class="mean" style="margin:0 0 12px">${t('ttsP')}</p>
+ <textarea id="ttsText" class="inset" rows="3" placeholder="${t('ttsPh')}">${esc(S.ttsText)}</textarea>
+ <div class="fbar" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin:12px 0 10px">
+ <label class="dd raise"><select id="ttsLang" aria-label="Language">${ops.map(([v,n])=>`<option value="${v}" ${v===S.ttsLang?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="dd raise"><select id="ttsRate" aria-label="Speed">${[['0.6',t('ttsSlow')],['0.85',t('ttsNorm')],['1.1',t('ttsFast')]].map(([v,n])=>`<option value="${v}" ${v===S.ttsRate?'selected':''}>${n}</option>`).join('')}</select></label></div>
+ <div class="ttsBtns"><button class="btn pri" id="ttsPlay">${svg('spk')}<span>${t('ttsPlay')}</span></button><button class="btn raise" id="ttsStop">■ ${t('ttsStop')}</button><button class="btn raise" id="ttsClear">✕</button></div>
+ <p class="small" id="ttsMsg" style="margin:8px 2px 0;min-height:1.4em"></p></section>`}
 function vDict(){
  const head=`<section class="card raise" style="padding-bottom:18px"><h2 style="margin:0 0 6px;font-size:clamp(26px,5vw,36px);line-height:1.15">${t('dict')}</h2><p class="mean" style="margin:0 0 16px">${t('dsub')}</p>
  <form id="dform" class="search inset" style="margin-bottom:14px" role="search">${svg('srch')}<input id="dq" type="search" value="${esc(S.dq)}" placeholder="${t('dfind')}" autocomplete="off" enterkeyhint="search"><button class="btn pri" type="submit" style="min-height:40px;padding:8px 18px">${t('dbtn')}</button></form>
  <div class="fbar" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0">${dd('dl',S.dq?'':S.dletter,[['','A–Z'],...'abcdefghijklmnopqrstuvwxyz'.split('').map(c=>[c,c.toUpperCase()])])}<button class="pill ${S.dall?'inset':'raise'}" id="dallBtn" style="${S.dall?'color:var(--acc)':''}">${svg('chk')}<span>${t('dall')}</span></button></div></section>`;
- const body=DICT?`<div id="dres"></div>`:`<p class="empty">${dictErr?t('derr'):t('dload')}</p>`;
+ const body=ttsCard()+(DICT?`<div id="dres"></div>`:`<p class="empty">${dictErr?t('derr'):t('dload')}</p>`);
  const foot=`<details class="small" style="margin-top:24px"><summary>${t('dsrc')}</summary><p>${t('dnote')}</p><p>English–Khmer: SGH Language. Japanese: Japanese WordNet (NICT) via Open Multilingual Wordnet. Chinese: CC-CEDICT (CC BY-SA 4.0). Korean: Kengdic (CC BY-SA / LGPL). Spanish: Multilingual Central Repository (CC BY 3.0). English word list ranked with wordfreq; WordNet © Princeton University.</p></details>`;
  setTimeout(dictResults,0);
  return head+body+foot}
@@ -447,7 +469,8 @@ function render(keepFocus){
  try{window.sghTrack&&window.sghTrack(S.tab,S.lang,S.ui)}catch(e){}
  if(keepFocus){const q=document.getElementById('q')||document.getElementById('dq');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
 }
-document.addEventListener('change',e=>{const sel=e.target.closest&&e.target.closest('select[data-dd]');if(!sel)return;const k=sel.dataset.dd,v=sel.value;
+document.addEventListener('input',e=>{if(e.target.id==='ttsText')S.ttsText=e.target.value});
+document.addEventListener('change',e=>{if(e.target.id==='ttsLang'){S.ttsLang=e.target.value;return}if(e.target.id==='ttsRate'){S.ttsRate=e.target.value;return}const sel=e.target.closest&&e.target.closest('select[data-dd]');if(!sel)return;const k=sel.dataset.dd,v=sel.value;
  if(k==='dl'){S.dletter=v;S.dq='';S.dn=40;render();return}
  const b=document.createElement('button');b.dataset[k]=v;b.style.display='none';document.body.appendChild(b);b.click();b.remove();});
 document.addEventListener('click',e=>{
@@ -455,6 +478,9 @@ document.addEventListener('click',e=>{
  if(d.say!==undefined){say(d.say);return}
  if(d.sayx!==undefined){say(d.sayx,d.code);return}
  if(b.id==='nextQuote'){qi++;render();return}
+ if(b.id==='ttsPlay'){ttsSpeak();return}
+ if(b.id==='ttsStop'){try{speechSynthesis.cancel()}catch(e){}return}
+ if(b.id==='ttsClear'){S.ttsText='';const a=document.getElementById('ttsText');if(a){a.value='';a.focus()}try{speechSynthesis.cancel()}catch(e){}return}
  if(b.id==='copyLink'){try{navigator.clipboard.writeText(SITE_URL).then(()=>{b.textContent=t('copied')},()=>{})}catch(e){}return}
  if(b.id==='dmore'){S.dn+=60;dictResults();return}
  if(b.id==='dallBtn'){S.dall=!S.dall}
