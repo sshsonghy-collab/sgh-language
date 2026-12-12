@@ -40,14 +40,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #langs .lg span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #langs .lg i{width:34px;height:34px;font-size:16px}
 @media(max-width:370px){.toprow{gap:7px}.toprow .seg button{padding:8px 10px}.toprow .installBtn{font-size:14px}.toprow .installBtn svg{display:none}#shareBtn{width:46px;height:46px}#langs .lg{font-size:11px}#langs .lg i{width:30px;height:30px;font-size:15px}}
-.fbar{display:grid;gap:10px;margin-bottom:16px}
-.dd{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;border-radius:18px;padding:6px 26px 7px 12px;cursor:pointer}
-.dd small{font-size:11px;line-height:1.3;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dd select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--acc);font:inherit;font-size:14px;font-weight:700;padding:0;margin:0;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;outline:none;cursor:pointer}
-.dd::after{content:"";position:absolute;right:11px;top:50%;width:7px;height:7px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.fbar{display:grid;gap:8px;margin-bottom:14px}
+.dd{position:relative;display:flex;align-items:center;min-width:0;height:40px;border-radius:999px;padding:0 24px 0 12px;cursor:pointer}
+.dd small{display:none}
+.dd select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--acc);font:inherit;font-size:13px;font-weight:700;line-height:40px;height:40px;padding:0;margin:0;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;outline:none;cursor:pointer}
+.dd::after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .dd:focus-within{outline:2px solid var(--acc);outline-offset:2px}
-.fbar #dallBtn{justify-content:center}
-@media(max-width:380px){.fbar{gap:7px}.dd{padding:5px 22px 6px 9px}.dd select{font-size:13px}.dd::after{right:8px}}
+.fbar #dallBtn{justify-content:center;height:40px;min-height:40px;padding:0 12px;font-size:13px}
+#langs.langs{padding:4px 0 14px;gap:7px}
+#langs .lg{padding:6px 2px 5px;gap:3px;border-radius:16px}
+#langs .lg i{width:28px;height:28px;font-size:14px}
+@media(max-width:380px){.fbar{gap:6px}.dd{padding:0 19px 0 9px;height:38px}.dd select{font-size:12px;height:38px;line-height:38px}.dd::after{right:8px}}
 </style>
 </head>
 <body>
@@ -286,7 +289,7 @@ function words(code){const l=D.L[code||S.lang],out=[];D.cats.forEach(c=>{l.w[c.i
 const lvOk=x=>S.lv==='all'||(x.lv||1)===S.lv;
 const lvName=(n,code)=>(D.L[code||S.lang].lvn||['1','2'])[n-1];
 const CAP={src:['ប្រភព','Source'],lv:['កម្រិត','Level'],cat:['ប្រធានបទ','Topic'],qcat:['ប្រធានបទ','Topic'],band:['ក្រុមពាក្យ','Range'],mode:['របៀប','Mode'],conv:['សន្ទនា','Conversation'],dl:['អក្សរ','Letter']};
-const dd=(k,cur,opts)=>`<label class="dd raise"><small>${CAP[k][S.ui==='km'?0:1]}</small><select data-dd="${k}">${opts.map(([v,n])=>`<option value="${esc(String(v))}" ${String(v)===String(cur)?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
+const dd=(k,cur,opts)=>`<label class="dd raise" title="${CAP[k][S.ui==='km'?0:1]}"><small>${CAP[k][S.ui==='km'?0:1]}</small><select data-dd="${k}" aria-label="${CAP[k][S.ui==='km'?0:1]}">${opts.map(([v,n])=>`<option value="${esc(String(v))}" ${String(v)===String(cur)?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
 const fbar=(...items)=>{const it=items.filter(Boolean);return`<div class="fbar" style="grid-template-columns:repeat(${it.length},minmax(0,1fr))">${it.join('')}</div>`};
 const ddSrc=()=>dd('src',S.src,[['lesson',t('sLesson')],['top',t('sTop')],['mine',t('sMine')+' ('+S.mine.length+')']]);
 const ddLv=()=>dd('lv',S.lv,[['all',t('lvAll')],[1,lvName(1)],[2,lvName(2)],[3,lvName(3)]]);
