@@ -29,6 +29,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Kantumruy Pro
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.row.toprow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;flex-wrap:nowrap}
+.toprow .seg button{padding:8px 13px}
+.toprow .installBtn{justify-content:center;white-space:nowrap;overflow:hidden;min-width:0;padding-left:12px;padding-right:12px}
+.toprow .installBtn span{overflow:hidden;text-overflow:ellipsis}
+.toprow .legend{grid-column:1/-1}
+#shareBtn{justify-self:end;width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}#shareBtn span{display:none}
+#langs.langs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;overflow:visible;margin:0;padding:8px 0 18px}
+#langs .lg{flex-direction:column;justify-content:center;gap:5px;padding:10px 2px 8px;min-height:0;border-radius:18px;font-size:12px;line-height:1.2;text-align:center;min-width:0}
+#langs .lg span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#langs .lg i{width:34px;height:34px;font-size:16px}
+@media(max-width:370px){.toprow{gap:7px}.toprow .seg button{padding:8px 10px}.toprow .installBtn{font-size:14px}.toprow .installBtn svg{display:none}#shareBtn{width:46px;height:46px}#langs .lg{font-size:11px}#langs .lg i{width:30px;height:30px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -59,7 +70,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .shBtns button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:18px;font-size:13px;font-weight:700;color:var(--ink);background:var(--bg);box-shadow:5px 5px 12px var(--lo),-5px -5px 12px var(--hi)}
 .shBtns button svg{color:var(--acc)}
 .shClose{margin-top:14px;width:100%;justify-content:center;background:var(--acc);color:var(--accInk)}
-@media(max-width:420px){#shareBtn span{display:none}#shareBtn{padding:10px 11px}.row{gap:8px}.installBtn{padding-left:13px;padding-right:13px}#uiSeg button{padding:8px 13px}}
+
 .heartBtn{color:#e0245e;padding:10px 12px}
 .sup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:start}
 .qrbox{background:#fff;border-radius:22px;padding:14px;width:min(100%,280px);margin:0 auto;box-shadow:inset 3px 3px 8px rgba(0,0,0,.12)}
@@ -90,7 +101,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
   <button class="pill raise heartBtn" data-tab="support" aria-label="Support / ជួយគាំទ្រ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5c3.4 0 5.5 3.4 4.1 6.7C19.5 16.4 12 21 12 21z"/></svg></button>
   <button class="pill raise" id="themeBtn" aria-label="Theme: Light / Dark / Rose / Sage"></button>
  </header>
- <div class="row">
+ <div class="row toprow">
   <div class="seg inset" id="uiSeg"><button data-ui="km">ខ្មែរ</button><button data-ui="en">EN</button></div>
   <button class="pill installBtn" id="installBtn" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span id="installTxt">ដំឡើង App</span></button>
   <button class="pill raise shareBtn" id="shareBtn" aria-label="Share"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span id="shareTxt">ចែករំលែក</span></button>
@@ -282,7 +293,7 @@ function applyTheme(){const d=S.theme||(matchMedia('(prefers-color-scheme: dark)
 function chrome(){
  document.getElementById('sub').textContent=t('sub');
  document.querySelectorAll('#uiSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ui===S.ui));document.documentElement.lang=S.ui;window.sghInstallLabel&&window.sghInstallLabel();window.sghClimb&&window.sghClimb();
- document.getElementById('langs').innerHTML=ORDER.map(k=>{const l=D.L[k];return`<button class="lg raise ${k===S.lang?'on':''}" data-lang="${k}"><i class="${l.cls}">${l.glyph}</i><span>${S.ui==='km'?l.km:l.en}</span></button>`}).join('');
+ document.getElementById('langs').innerHTML=ORDER.map(k=>{const l=D.L[k];return`<button class="lg raise ${k===S.lang?'on':''}" data-lang="${k}"><i class="${l.cls}">${l.glyph}</i><span>${S.ui==='km'?l.km.replace(/^ភាសា/,''):l.en}</span></button>`}).join('');
  document.getElementById('tabs').innerHTML=['home','words','conv','gram','quiz','dict'].map(k=>`<button class="${k===S.tab?'on':''}" data-tab="${k}">${svg(k)}<span>${t(k)}</span></button>`).join('');
  applyTheme();
 }
